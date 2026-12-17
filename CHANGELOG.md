@@ -105,6 +105,12 @@ that build.
   and Claude Sonnet 5 on the core set, the seven systems at 14K and 42K, the newest-value-only ledger).
   Section 3.8 of the datasheet describes the change 'newest value only' as one of the paper's single changes
   to the reference design (`docs/PAPER_DETAILS.md`, Appendix D) instead of by a table number.
+* `docs/PAPER_DETAILS.md` (now titled *Details of the runs*) has a table of plain reading by nine readers on
+  the core set (section *Readers of Table 5*): the three readers with rows in the package and six readers
+  without, with the context windows of the four local readers. Its introduction, `README.md` and
+  `docs/DATASHEET.md` say that the paper has four pages and no appendix, and that what the documents cite of
+  the paper beyond the four pages (an appendix, a section number with §, a further table or figure, a named
+  rule or a result) is in a longer manuscript of the same work, which was not published.
 * The resource has 533 files. Of the existing files under `data/` and `outputs/`, only `data/LICENSE-DATA.md`,
   `data/held_out_histories/README.md` and `outputs/index_additions.json` changed (`RELEASE_MANIFEST.json`,
   record `fifteenth_revision`).

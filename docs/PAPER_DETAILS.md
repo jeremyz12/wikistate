@@ -1,6 +1,6 @@
-# Details of the paper's appendix
+# Details of the runs
 
-These passages give details that the paper's appendix states in short form. Section, table and note numbers refer to the paper. The last section lists the runs that the paper added after the first build of this package.
+These passages give details of the runs behind WikiState. The paper has four pages and no appendix. The documents of this package were written alongside a longer manuscript of the same work, which was not published. The passages below give the details that its appendix stated in short form: the appendix letters, the section numbers written with §, the table numbers and the notes of the tables are those of that manuscript, and so is every result below that the four pages do not state. The table of plain reading by nine readers (section *Readers of Table 5*) was added for this build, and the last section lists the runs added after the first build of this package.
 
 ## Appendix A. Systems, prompts and rules
 
@@ -31,6 +31,22 @@ GPT-5-mini's plain reading loses 23.3 points from 14K to 104K ([15.0, 31.7]; con
 Against QVF with Haiku 4.5, the difference is +8.3 points for QVF at 14K (15/5, p=0.041) and +3.3 at both 42K (19/15, p=0.61) and 104K (31/27, p=0.69); all three were computed after the runs. On the long extension it is +11.3 (73.5% against 62.2%; by history p=0.022; not confirmed at the split threshold of 0.0167; Table 8, note 1; reader settings differ), from -5.6 on the 36 employer histories to +31.6 on the 19 position histories (descriptive). On the held-out set: see the last section.
 
 ### Readers of Table 5
+
+**Plain reading by nine readers.** In plain reading a reader gets the history and the question under the neutral prompt. The table gives the accuracy (%) on the core set (120 questions of four types; model judge Claude Opus 5), sorted by the 14K column; the line of Claude Sonnet 5 is from Table 3, that of GPT-5-mini from Table 7 and the others from Table 5. The four-page paper plots these nine lines in its Figure 1b. Every 104K history is longer than 400,000 characters, and the column *input at 104K* says which readers read all of it.
+
+| Reader | 14K | 42K | 104K | loss from 14K to 104K (points) | output cap (tokens) | input at 104K | rows in the package |
+|---|---|---|---|---|---|---|---|
+| GPT-5-mini (default reasoning) | 87.5 | 79.2 | 64.2 | 23.3 | 8,000 | complete history | yes |
+| Claude Sonnet 5 | 75.8 | 65.0 | 45.0 | 30.8 | 800 | complete history | yes |
+| Gemma 4 31B | 62.5 | 42.5 | 38.3 | 24.2 | 2,000 | last 400,000 characters | no |
+| Qwen3.5 27B | 52.5 | 42.5 | 35.8 | 16.7 | 800 | last 400,000 characters | no |
+| GPT-4.1-mini | 47.5 | 28.3 | 16.7 | 30.8 | 2,000 | last 400,000 characters | no |
+| Claude Haiku 4.5 | 45.0 | 16.7 | 7.5 | 37.5 | 800 | last 400,000 characters | yes |
+| Gemma 4 12B | 44.2 | 21.7 | 16.7 | 27.5 | 2,000 | last 400,000 characters | no |
+| Claude Haiku 5.5 | 32.5 | 19.2 | 7.5 | 25.0 | 2,000 | last 400,000 characters | no |
+| Qwen3.5 9B | 31.7 | 17.5 | 9.2 | 22.5 | 800 | last 400,000 characters | no |
+
+The rows of GPT-5-mini, Claude Sonnet 5 and Claude Haiku 4.5 are scored in `RESULTS.md`. The per-question outputs of the other six readers carry internal identifiers and are not in this package, so their lines cannot be recomputed from it; they lose 16.7 to 30.8 points from 14K to 104K, and these losses are descriptive (no verdict). The two paragraphs below give their settings and how many of their answers the output cap cut. For the four local readers the Ollama context window (`num_ctx`) at 14K, 42K and 104K was 28,672, 57,344 and 131,072 tokens for Qwen3.5 and 24,576, 49,152 and 110,592 tokens for Gemma 4; the runner stops when a prompt plus the output cap comes within 64 tokens of the window, the longest prompts had 99,383 tokens (Qwen3.5) and 101,356 (Gemma 4), and none of the 1,440 plain answers is marked as a suspected overflow.
 
 **Qwen3.5.** Qwen3.5 ran on 7 October as the Ollama tags `qwen3.5:9b` and `qwen3.5:27b` on local GPUs, with thinking off and the default presence penalty, and was sent Haiku 4.5's requests; verdicts are by a sign-flip test by history. The 800-token output cap cut 17–29 of the 120 ledger answers per cell (1–9 of them judged correct, some on an unfinished last line) and 16–39 of the plain ones.
 

@@ -172,7 +172,11 @@ persons; see *Known issues of chains, dates and text*.)
 Read this file, then `docs/DATASHEET.md` (composition, construction, known issues, baseline results, checks,
 privacy), `data/LICENSE-DATA.md` (licences and upstream notices), `wikistate/README.md` (fields, gold
 formulas) and `docs/judge_prompt.md`.
-Passages that were moved out of the paper's appendix are in `docs/PAPER_DETAILS.md`.
+The paper has four pages and no appendix. The documents of this package were written alongside a longer
+manuscript of the same work, which was not published. Where they cite something of the paper that the four
+pages do not contain (an appendix, a section number with §, a table or figure that the four pages do not have,
+a named rule or a result), that manuscript is meant. Passages that were moved out of its appendix are in
+`docs/PAPER_DETAILS.md`.
 
 ## Which file does what
 

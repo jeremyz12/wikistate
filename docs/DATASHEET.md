@@ -5,9 +5,12 @@ Layout after *Datasheets for Datasets*. Verdict words are used in one sense only
 down before the run). "The paper" is *WikiState: User Histories from Dated Wikidata Statements for Testing
 Memory of What Used to Be True*. Section 12 says where each group of figures can be checked. Dates of runs and
 checks in this datasheet are the calendar dates recorded in the run files; the dates in
-`RELEASE_MANIFEST.json` are UTC dates. Passages that were moved out of the paper's appendix are in
-`docs/PAPER_DETAILS.md`. A one-page entry point is `START_HERE.md`; the terms of `RESULTS.md` are in
-`docs/GLOSSARY.md`.
+`RELEASE_MANIFEST.json` are UTC dates. The paper has four pages and no appendix. The documents of this package
+were written alongside a longer manuscript of the same work, which was not published. Where they cite
+something of the paper that the four pages do not contain (an appendix, a section number with §, a table or
+figure that the four pages do not have, a named rule or a result), that manuscript is meant. Passages that
+were moved out of its appendix are in `docs/PAPER_DETAILS.md`. A one-page entry point is `START_HERE.md`; the
+terms of `RESULTS.md` are in `docs/GLOSSARY.md`.
 
 **What the resource is.** The resource consists of the 533 files listed in `RELEASE_MANIFEST.json` (the
 manifest and every file under its key `files`); the hidden test items of the evidence-only set (section 3.4)
