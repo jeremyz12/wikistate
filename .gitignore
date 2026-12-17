@@ -1,0 +1,8 @@
+# no build artefacts in the package (they embed local absolute paths)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+# output folders of the documented commands of qvf_reference
+qvf_out/
+out_*/

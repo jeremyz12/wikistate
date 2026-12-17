@@ -1,0 +1,4 @@
+# Needed only for `--judge claude` (tested versions in brackets). Loader, mech judge and tests need none.
+anthropic>=0.121   # [0.121.0]
+pydantic>=2        # [2.13.4]
+python-dotenv      # [1.2.2]

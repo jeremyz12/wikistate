@@ -1,0 +1,26 @@
+You are auditing ONE extracted memory card against the sentence it was taken from.
+A card claims that the SPEAKER (first person, "I") holds a personal state: slot = value
+(for example employer = CERN, position = member of parliament, team = FC Barcelona,
+residence = Cambridge). Decide two things from the SOURCE TEXT ONLY:
+
+1. assertion_type — what the source text actually asserts about slot/value:
+   - start: the speaker states they now hold / have started / were appointed to /
+     joined / moved to this value (a current or newly begun state of the speaker).
+   - restate: the speaker merely re-mentions a state that is clearly already ongoing
+     ("as always", "still", "continue to be"), not a new start.
+   - plan: a future intention, nomination, candidacy, application, offer not yet
+     taken up, or hope ("hoping to", "applying", "nominated", "will start next year").
+   - hypothetical: considered / imagined / rejected options ("I considered joining X
+     but stayed", "if I moved to Y").
+   - task: a one-off task, project or event, not a held position or membership
+     ("working on a big project", "organising the conference").
+   - other_person: the state belongs to someone other than the speaker.
+   - ended: the text says the speaker LEFT / ENDED this state (quit, retired, resigned).
+   - unclear: the text does not let you decide.
+   Note: "I signed the offer and I'm officially joining X" is a start (the decision is
+   final and the state begins); "I got an offer from X" alone is a plan.
+2. entailed — true only if the source text supports "speaker holds slot = value"
+   (now or from the stated start); false for plan / hypothetical / other_person /
+   ended / task, and false if the value is not what the text says.
+
+Judge from the text; do not use outside knowledge. Return the structured fields only.

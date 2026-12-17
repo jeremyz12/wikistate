@@ -1,0 +1,588 @@
+{
+ "what": "the reader input as recorded behind each row file of the thirteen systems at 104K under outputs/systems/ (one record per row, same order as the row file; two Engram records masked, field masked); the neutral-prompt row files read the items of the file that lists them under also_read_by",
+ "fields": {
+  "question_id": "release question id (as in the row file)",
+  "uid": "release history id (as in the row file)",
+  "system": "system key (as in the row file)",
+  "run": "first_run or rerun (as in the row file)",
+  "reading": "as_configured, uncut or unfixed_ranking (as in the row file)",
+  "pilot": "true for the 20 rows of the five pilot histories (as in the row file)",
+  "memtext_kind": "memories_slot: the text placed in the MEMORIES slot of the reader prompt (the prompt is 'MEMORIES:\\n' + memtext + \"\\n\\nUSER'S NEW MESSAGE: \" + question); full_reader_input: Letta-FS only, the complete message input of the agent's last model call, with all tool results",
+  "memories_n": "number of retrieved items (timeline: memo lines of the history; Letta-FS: session files of the history), as in the row file",
+  "memtext_chars": "number of characters of memtext (equals memtext_chars of the row)",
+  "memtext_sha256": "sha256 of memtext encoded as UTF-8 (in a record with the field masked: of the masked text)",
+  "memtext": "the reader input itself",
+  "masked": "present only in a record whose text was masked: what was replaced (docs/DATASHEET.md, section 7.4); memtext_chars is that of the recorded input, memtext_sha256 the hash of the masked text"
+ },
+ "files": [
+  {
+   "path": "outputs/systems/inputs/first_run/timeline_as_configured.jsonl",
+   "sha256": "c77e516e74f57cc7a92900a88b0f2e20af616c809f2b306666dc369c29b67560",
+   "bytes": 8789184,
+   "records": 120,
+   "system": "timeline",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/timeline_as_configured.jsonl",
+    "sha256": "3c649a4c7e4001cc204f938aba6ac0226494cafd7f803424408f9d7af3385f36"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/timeline_neutral_prompt.jsonl",
+     "sha256": "da345f6ea01048511a19070c35eb10decb63bba97725802f975e802acfacb4ef",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/letta_fs_as_configured.jsonl",
+   "sha256": "b447360d1e674c1de6d3d4ebec9fa4edea9149215fa4211e17d08f2e7f772c2c",
+   "bytes": 6761140,
+   "records": 120,
+   "system": "letta_fs",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "full_reader_input",
+   "rows_file": {
+    "path": "outputs/systems/first_run/letta_fs_as_configured.jsonl",
+    "sha256": "1e98f318ec1f752e008ed406b29447e059817adb4ae204abafde4fb634c03af5"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/atma_style_as_configured.jsonl",
+   "sha256": "34614d5adabb9ddaad7aa8ac591abefd1cf271b9abcde1c9754109336efbcb5b",
+   "bytes": 128474,
+   "records": 120,
+   "system": "atma_style",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/atma_style_as_configured.jsonl",
+    "sha256": "98750141a82771869e30418796be89b39281873b131c0b37cbb7b3b947c16142"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/atma_style_neutral_prompt.jsonl",
+     "sha256": "02f969ef6ce5eee72ede00dd9a08e820eebbead1924cfbb7664a159ccba4a935",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/graphiti_kuzu_as_configured.jsonl",
+   "sha256": "fe06e60f02b7cd9dc66ff19ba27343dbaf41aa34cd64665e8429d5031f93fbfa",
+   "bytes": 179834,
+   "records": 120,
+   "system": "graphiti_kuzu",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/graphiti_kuzu_as_configured.jsonl",
+    "sha256": "127cfe6c3440eefb8d1436590e86d44d41767062256977e8ecc32c695ba2c3a5"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/graphiti_kuzu_neutral_prompt.jsonl",
+     "sha256": "076502cf666e1e37b260b032eb0d2a1caa4603bed93d81eb311f183a03852adf",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/hipporag2_as_configured.jsonl",
+   "sha256": "f728bc853177e0bb6c7ee03bef95546c89d78b2bb82ce45d03e613b283b06ce9",
+   "bytes": 530521,
+   "records": 120,
+   "system": "hipporag2",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/hipporag2_as_configured.jsonl",
+    "sha256": "763408f29aaa03fc062d94c89c46bd0a244226cfab01e319192d1a2556e03cdf"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/hipporag2_uncut.jsonl",
+   "sha256": "6d0010c2da7432864090ea9dc9232cc6a20fe74bd4de01b1413e919ffcc7b3b9",
+   "bytes": 1681834,
+   "records": 120,
+   "system": "hipporag2",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/hipporag2_uncut.jsonl",
+    "sha256": "a1c237effdcb1e7e281a4623f66dadf2e9321795d641e194bf003501706baa71"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/hipporag2_neutral_prompt.jsonl",
+     "sha256": "72c14622d8dca93bcd6f6278d87972447d8acb51c6e72cd638ee51ccaa436284",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/lgstore_as_configured.jsonl",
+   "sha256": "31a1175c61bbe63f5a67ae6b0b2ec68f074c07ef4cdd92a1645aff6b3faf1d57",
+   "bytes": 530262,
+   "records": 120,
+   "system": "lgstore",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/lgstore_as_configured.jsonl",
+    "sha256": "35449d9f102c564169f1c0aa3cfb60f7f79980a6f7db9e0c279fa061ee70fa16"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/lgstore_uncut.jsonl",
+   "sha256": "e04ef3d3082e873c1a66ba57b718a44b7e11c608e1da59eba1738e2e982ab726",
+   "bytes": 1651720,
+   "records": 120,
+   "system": "lgstore",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/lgstore_uncut.jsonl",
+    "sha256": "d4937ed4c8dee20efa66b2d5e2b05844ce941b8486ebc156110f73321931a998"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/lgstore_neutral_prompt.jsonl",
+     "sha256": "b22ee3366ddb317e5d7a48cd8e2bbc628a6ed84b42326b14b433bbfda1d7c775",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/amem_as_configured.jsonl",
+   "sha256": "ddb966df2af3bae730f555738095b4ebea76f4a5ab23980c7f37c3ea7f962072",
+   "bytes": 529822,
+   "records": 120,
+   "system": "amem",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/amem_as_configured.jsonl",
+    "sha256": "bc7f9008d989677db4ef67ab4c6c8d7edecd59bc7def1cc5cb38bf029d1b4e3a"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/amem_uncut.jsonl",
+   "sha256": "e51a284b888bdcd7b8f40825631155941ae8841c934a71819d39902df20013de",
+   "bytes": 1700914,
+   "records": 120,
+   "system": "amem",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/amem_uncut.jsonl",
+    "sha256": "632cf8eeed562ad6250b31e04bb14b13d8b84e73c3cda6391f4c3bd2d81caaf0"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/amem_neutral_prompt.jsonl",
+     "sha256": "a93b48250b837d8661486963dcaf59eb5d5ad3724cdb83c9dab9e61bbd7a37d8",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/engram_bt_as_configured.jsonl",
+   "sha256": "cb05e03a1e4d19eb753232c729fc590048d158fe0ba7d518f60562494fe75365",
+   "bytes": 53847,
+   "records": 120,
+   "system": "engram_bt",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/engram_bt_as_configured.jsonl",
+    "sha256": "d482e9b51c78e8b80f1fae2e694147f2de5588df80d339e852d9551d609874c6"
+   },
+   "also_read_by": [],
+   "records_masked": 1
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/txtai_as_configured.jsonl",
+   "sha256": "6ae26b0b273660ba4df262ce1eb1a50fd4fd704aa32fe7709a7dc95c828d3658",
+   "bytes": 530012,
+   "records": 120,
+   "system": "txtai",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/txtai_as_configured.jsonl",
+    "sha256": "66c14eff9177ccf6aa61b92294c98f96e4e629d82e49a5321b55ed06a4481b23"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/txtai_uncut.jsonl",
+   "sha256": "348e86204e881a2f54537125546bf5852270d8889c3005dd267d3f84b1b276a2",
+   "bytes": 1681474,
+   "records": 120,
+   "system": "txtai",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/txtai_uncut.jsonl",
+    "sha256": "622629684c5492e4bff81ee74fa6987d47060789b14a1a4ced1103b577378e81"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/txtai_neutral_prompt.jsonl",
+     "sha256": "0caff1d4277258f7fa9de69708c555594e8eeb30f1bc668387310a58b0568586",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/convmemory_v3_as_configured.jsonl",
+   "sha256": "53b2e582ff0855c927b45c062b3bf2f0f48a218ab1bd0a1050cda6d7b5149d8c",
+   "bytes": 546227,
+   "records": 120,
+   "system": "convmemory_v3",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/convmemory_v3_as_configured.jsonl",
+    "sha256": "f54e8ec6c4116a77f4eae644317396ea09fa18d762a013a3a2702833fc46547e"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/convmemory_v3_uncut.jsonl",
+   "sha256": "c8c2068d2c246302765e56cc865fdcb7b45d6e94b19e40779b51c98e416404aa",
+   "bytes": 1733960,
+   "records": 120,
+   "system": "convmemory_v3",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/convmemory_v3_uncut.jsonl",
+    "sha256": "3d28b91637649588bc725732348ac6b397ed28bfb0cfafce8c269ae177ee544a"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/convmemory_v3_neutral_prompt.jsonl",
+     "sha256": "1e9321453fefe0c9a6704e732954f8047cb268f318e7ee8080c226a6de01866c",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/memorybank_style_as_configured.jsonl",
+   "sha256": "0d75f4574e28ce9d3527b6636a8bd4b3934b1345c7c817b84393b6e0877710ff",
+   "bytes": 530928,
+   "records": 120,
+   "system": "memorybank_style",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/memorybank_style_as_configured.jsonl",
+    "sha256": "42de56d040ff9027afe55bbc8b7d3d3983d9f588f7a81d11e7a68f1309bc5349"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/memorybank_style_uncut.jsonl",
+   "sha256": "aef830e155bff6b37abb2e11395bba0158fdfce70be6323065f38eb4175159c1",
+   "bytes": 1687035,
+   "records": 120,
+   "system": "memorybank_style",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/memorybank_style_uncut.jsonl",
+    "sha256": "372ac21ca73d6fabd2c8d3ec95d9410bc7159133a7531ce1eb9414601da6d1f3"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/memorybank_style_neutral_prompt.jsonl",
+     "sha256": "8b7eacc8261b07632ad072092857761cbd4027101d597325344e8dca0a99da6e",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/mem0_as_configured.jsonl",
+   "sha256": "6f5bd36cbd1c9fac60cfd5c07d071af769a90f9861fa0252b32415bf4b28c270",
+   "bytes": 351107,
+   "records": 120,
+   "system": "mem0",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/mem0_as_configured.jsonl",
+    "sha256": "db28763375bb0d4328cf9ed3bea92aee120455609b514037db4b53540bbf1a90"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/mem0_neutral_prompt.jsonl",
+     "sha256": "a630625c5294305eb20fdb5fa29cb497df40d6afc8923294d776429cf57b140c",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/bm25_as_configured.jsonl",
+   "sha256": "31a5f6a674c1a0f6abd4e3d16e67cb8be24aa746246fb32feb69b81eb7994027",
+   "bytes": 529450,
+   "records": 120,
+   "system": "bm25",
+   "run": "first_run",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/bm25_as_configured.jsonl",
+    "sha256": "833241f5d0bed2ad0f743b5b7fb8e069933a933f867e070579860d06df9ea112"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/first_run/bm25_uncut.jsonl",
+   "sha256": "5ab67f6091b785635f2b13a2912e71b0119338992986d67006e7a4b2e6d2e717",
+   "bytes": 1774552,
+   "records": 120,
+   "system": "bm25",
+   "run": "first_run",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/first_run/bm25_uncut.jsonl",
+    "sha256": "989f8371f925f07c073292707876ffc2376bde177472407e9edfc82911e9fa73"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/first_run/bm25_neutral_prompt.jsonl",
+     "sha256": "33d0047c26683e19b8a03b3db0022b1ba98361f8ee8d02dd1e79f51da1257a38",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/mem0_as_configured.jsonl",
+   "sha256": "427e04d184b624c55984d97262288ef0787439df4170be970c730a5975e97c05",
+   "bytes": 191737,
+   "records": 120,
+   "system": "mem0",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/mem0_as_configured.jsonl",
+    "sha256": "631681a1f3f6e1067c2c2824523998c3223676e888545f0823cf408c7bb3623b"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/mem0_neutral_prompt.jsonl",
+     "sha256": "2136dbec57207346f15e7710226817365d29932d33f6b486313da14dc5254fa0",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/engram_bt_as_configured.jsonl",
+   "sha256": "54669b2f9227857c7ad982c94066899e6be28a87d656f399fc37b5b481617463",
+   "bytes": 53221,
+   "records": 120,
+   "system": "engram_bt",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/engram_bt_as_configured.jsonl",
+    "sha256": "42bb531b7c97cd85e80b044fcf20283172dccfa537b6a9af43556a0d0f5e11b4"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/engram_bt_neutral_prompt.jsonl",
+     "sha256": "60e04a590d86984104b072bddf5d2ad19e6101ba073adf6149d15036f0b76c46",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ],
+   "records_masked": 1
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/atma_style_as_configured.jsonl",
+   "sha256": "503a601a4b52b21d25438f3938e381593b320924c4489690ec8588215db7d3ce",
+   "bytes": 130808,
+   "records": 120,
+   "system": "atma_style",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/atma_style_as_configured.jsonl",
+    "sha256": "5e5273db4d54298fe50be46a1a37b40a8ab2f30dfe06deeffcd0ce0ead434027"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/atma_style_neutral_prompt.jsonl",
+     "sha256": "da90298250b670fcc0ee0cf480cf9eb2bf1d85fedf7abae782add30d70cb8e2f",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/bm25_uncut.jsonl",
+   "sha256": "6438ea06f186e742850e8d516f8471fbcb425ea40e5c8399ed263c8a11f43685",
+   "bytes": 1750444,
+   "records": 120,
+   "system": "bm25",
+   "run": "rerun",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/bm25_uncut.jsonl",
+    "sha256": "a281c11333a0ea26eecc9bc400fa463259a51dc7cb1376e9cde2493fe291e943"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/bm25_neutral_prompt.jsonl",
+     "sha256": "2b3ae8f0186604658a001b61aeafe05dfac2a452a796a0456362a8818c9baca3",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/bm25_as_configured.jsonl",
+   "sha256": "8d86f362d55d1ed10141ba309d1be9bf37add78e2f9d306313e315d954b736da",
+   "bytes": 528796,
+   "records": 120,
+   "system": "bm25",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/bm25_as_configured.jsonl",
+    "sha256": "7a4140e2a208204edd8643fc34c5913627f2b330b5d5d58242402e4a3f39f1de"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/memorybank_style_uncut.jsonl",
+   "sha256": "7f842fbb71f95d4897446f9d9cbd03e2bb75040b231ac079b981a48fe53a439c",
+   "bytes": 1695914,
+   "records": 120,
+   "system": "memorybank_style",
+   "run": "rerun",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/memorybank_style_uncut.jsonl",
+    "sha256": "538f291ed80e2cb9b48c7b4162e447a8845fbf8d2aef71a8f5271e9b476cfc35"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/memorybank_style_neutral_prompt.jsonl",
+     "sha256": "c937b71630bdfb9f0c4d234dd0e10c84b26a89ca51305612dc7c5e2f56214c63",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/memorybank_style_as_configured.jsonl",
+   "sha256": "10c55587181e73dd8635373a4a0291ad6605b3251e9a470b633238f3f09d470a",
+   "bytes": 530348,
+   "records": 120,
+   "system": "memorybank_style",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/memorybank_style_as_configured.jsonl",
+    "sha256": "885450eb22611c5d4ed51d513017dbaa91a0513ddb8936c3579c533f5f0f7b72"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/convmemory_v3_uncut.jsonl",
+   "sha256": "a556298ff8a8ca45419d87148fcd8b801aa8115a1da81fbaab58ec8383010b00",
+   "bytes": 1953714,
+   "records": 120,
+   "system": "convmemory_v3",
+   "run": "rerun",
+   "reading": "uncut",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/convmemory_v3_uncut.jsonl",
+    "sha256": "2dff3ed011b8d5eb2f99a52f02d27d13c990b2d79907784c08e953eb5c50fafb"
+   },
+   "also_read_by": [
+    {
+     "path": "outputs/systems/rerun/convmemory_v3_neutral_prompt.jsonl",
+     "sha256": "f1a66103d330c6bd56f95ecd6c82be5c5e580b53d404f1a748e24b79c62162d4",
+     "rows_whose_input_items_equal_these": 120
+    }
+   ]
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/convmemory_v3_as_configured.jsonl",
+   "sha256": "98ed9bc4e3c2f4c037cb642521172525b079d76781ed6effdb31e9870b4dc2f0",
+   "bytes": 765981,
+   "records": 120,
+   "system": "convmemory_v3",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/convmemory_v3_as_configured.jsonl",
+    "sha256": "54cac21e27eb2d4bc5aab316282eaae89035cc36398415311341451ffc3d4c4b"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/letta_fs_as_configured.jsonl",
+   "sha256": "6ff964375f2b2b4a34a6c68f6790578b8f6b6efa7f307203925df675c119dd53",
+   "bytes": 6928885,
+   "records": 120,
+   "system": "letta_fs",
+   "run": "rerun",
+   "reading": "as_configured",
+   "memtext_kind": "full_reader_input",
+   "rows_file": {
+    "path": "outputs/systems/rerun/letta_fs_as_configured.jsonl",
+    "sha256": "95b034d4c367f70bd6643af06ead175e01996361d91ac4520758f40b69406ccb"
+   },
+   "also_read_by": []
+  },
+  {
+   "path": "outputs/systems/inputs/rerun/atma_style_unfixed_ranking.jsonl",
+   "sha256": "cdef8759a1d302796e347d0660e53c9b211f70f55bd1f503108bc5f0483779f0",
+   "bytes": 128173,
+   "records": 120,
+   "system": "atma_style",
+   "run": "rerun",
+   "reading": "unfixed_ranking",
+   "memtext_kind": "memories_slot",
+   "rows_file": {
+    "path": "outputs/systems/rerun/atma_style_unfixed_ranking.jsonl",
+    "sha256": "a4878b2613529b06368d293085347907c666fffdd00031df559ad79ac15fddcf"
+   },
+   "also_read_by": []
+  }
+ ]
+}

@@ -1,0 +1,4280 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "sc": "https://schema.org/",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "dct": "http://purl.org/dc/terms/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "WikiState",
+ "alternateName": "WikiState: User Histories from Dated Wikidata Statements for Testing Memory of What Used to Be True",
+ "description": "A benchmark of whether memory systems recover the earlier states of a user (values later replaced) with their dates. Each history is a long first-person chat log in which one attribute of the user (employer, position held, sports team or residence) changes several times; each question depends on a reference date. 144 histories with 576 questions at 14K; a core set of 30 histories with the same 120 questions at 14K, 42K and 104K; 84 further histories and 30 held-out histories at 104K; an evidence-only set; value-on-date questions on the core set and the held-out set; the Wikidata items of the values of the chains, also as JSON-LD; a clean variant of the core set at 104K (filler statements on the attribute removed, model-written assistant replies after the announcing turns) with reference rows, a further reference and not the primary set (data/clean_variant/, outputs/clean_variant/rows/). Version wikistate_v30c_r9; files and fields in README.md and docs/DATASHEET.md.",
+ "version": "wikistate_v30c_r9",
+ "identifier": "wikistate_v30c_r9",
+ "dateModified": "2026-12-18",
+ "datePublished": "2026-12-18",
+ "url": "https://github.com/jeremyz12/wikistate",
+ "sameAs": "https://doi.org/10.5281/zenodo.25326887",
+ "citeAs": "WikiState: User Histories from Dated Wikidata Statements for Testing Memory of What Used to Be True. Zenglin Zhong, Minghao Li, Sijin Wang, Yu Hao, Xin Cao. Release wikistate_v30c_r9. https://doi.org/10.5281/zenodo.25326887",
+ "creator": [
+  {
+   "@type": "sc:Person",
+   "name": "Zenglin Zhong"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Minghao Li"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Sijin Wang"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Yu Hao"
+  },
+  {
+   "@type": "sc:Person",
+   "name": "Xin Cao"
+  }
+ ],
+ "license": [
+  "https://creativecommons.org/licenses/by/4.0/",
+  "https://opensource.org/licenses/MIT",
+  "https://creativecommons.org/publicdomain/zero/1.0/",
+  "https://www.apache.org/licenses/LICENSE-2.0"
+ ],
+ "isAccessibleForFree": true,
+ "inLanguage": "en",
+ "keywords": [
+  "memory systems",
+  "long-context evaluation",
+  "temporal question answering",
+  "Wikidata",
+  "benchmark"
+ ],
+ "isBasedOn": [
+  "https://www.wikidata.org/"
+ ],
+ "rai:dataCollection": "State chains are filtered subsequences of dated Wikidata statements (properties P108, P39, P54, P551) read through the public Wikidata API; the announcing sessions were written by a model; filler sessions are borrowed from STALE (CC BY 4.0), part of them from LongMemEval (MIT). docs/DATASHEET.md, section 4.",
+ "rai:personalSensitiveInformation": "Chains of real persons; person identifiers and names were removed, but re-identification is possible; data/reference/wikidata_links.jsonl and its JSON-LD export data/reference/wikistate_chains.jsonld give the Wikidata items of the values (not of the persons), which makes re-identification easier. Borrowed sessions contain first-person health and religion statements unrelated to the person of the chain. README.md, Privacy notice; docs/DATASHEET.md, section 9.",
+ "rai:dataLimitations": "The announcing turns can be found without reading the question; answer priors are strong for three of the four question types; some session dates are anachronistic. README.md, Known limits and Known residual cues; RESULTS.md, Answer priors.",
+ "rai:dataUseCases": "Evaluation of memory systems and long-context readers; not for training models (a request, not a licence condition).",
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_corpus_14K_eval_json",
+   "name": "data/eval/corpus_14K.eval.json",
+   "description": "14K volume (144 histories, 576 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/eval/corpus_14K.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "46028439a09d3991dc1200f3d720c4c4550c6948c252cefcd384a688eb7f8b3b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_questions_14K_eval_jsonl",
+   "name": "data/eval/questions_14K.eval.jsonl",
+   "description": "14K volume (144 histories, 576 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/eval/questions_14K.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "d0e3e03b2034c380cb3353cc4f462aa74d877eeaa0030cff277967f69f438d34"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_corpus_14K_json",
+   "name": "data/reference/corpus_14K.json",
+   "description": "14K volume (144 histories, 576 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/reference/corpus_14K.json",
+   "encodingFormat": "application/json",
+   "sha256": "a9933c10873e190b8f120e0b10ca7a2732d1c5a50c0c048e81e963c3a7322308"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_questions_14K_jsonl",
+   "name": "data/reference/questions_14K.jsonl",
+   "description": "14K volume (144 histories, 576 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/reference/questions_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "33cd96a76d1bf608cc734966bcd4551d283019ac1994e6acbc3f7bc1af001c9e"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_corpus_42K_eval_json",
+   "name": "data/eval/corpus_42K.eval.json",
+   "description": "42K volume, core set (30 histories, 120 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/eval/corpus_42K.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "b7ab4e832867597a13548525cb236ca340e8f30e265ba7f251248c8e0cf86fca"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_questions_42K_eval_jsonl",
+   "name": "data/eval/questions_42K.eval.jsonl",
+   "description": "42K volume, core set (30 histories, 120 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/eval/questions_42K.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "9b025d9a56d887e7df15187cf8ecd45170de40d481b2cc1f5d8fa6a3646969ff"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_corpus_42K_json",
+   "name": "data/reference/corpus_42K.json",
+   "description": "42K volume, core set (30 histories, 120 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/reference/corpus_42K.json",
+   "encodingFormat": "application/json",
+   "sha256": "b2be97775f3b0adaf3984e0a373fc5f18248a3c2a2aa94ec110dc91b01d30e99"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_questions_42K_jsonl",
+   "name": "data/reference/questions_42K.jsonl",
+   "description": "42K volume, core set (30 histories, 120 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/reference/questions_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "3bfdcdba11085e318c945011aae928fc2b4799b76656664ec6cc7b35dcd70d4f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_corpus_104K_eval_json",
+   "name": "data/eval/corpus_104K.eval.json",
+   "description": "104K volume, core set (30 histories, 120 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/eval/corpus_104K.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "64dc1fa79a36b289aa7417b143e373aa8579e048aeba5e3e80c763dc88769a55"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_eval_questions_104K_eval_jsonl",
+   "name": "data/eval/questions_104K.eval.jsonl",
+   "description": "104K volume, core set (30 histories, 120 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/eval/questions_104K.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "67a4da5befd9d4298eb5ef63cc7b8c8afa6127bdc625e7e42cb09f32fef9b0b8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_corpus_104K_json",
+   "name": "data/reference/corpus_104K.json",
+   "description": "104K volume, core set (30 histories, 120 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/reference/corpus_104K.json",
+   "encodingFormat": "application/json",
+   "sha256": "fa9c9dbc4a229fdd38d465145e6037dae8f8b62fc7d7de1a95e7230502eb5236"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_questions_104K_jsonl",
+   "name": "data/reference/questions_104K.jsonl",
+   "description": "104K volume, core set (30 histories, 120 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/reference/questions_104K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "4ca0443d34bb0c0e2263eb0917a0477f8290c9a0df2f9105705c58b7d9edfb3a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_corpus_104K_further_p1_eval_json",
+   "name": "data/further_histories/eval/corpus_104K_further_p1.eval.json",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/corpus_104K_further_p1.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "dfde3ec9a0c286513cf2d5265ec43cb07e0e7cbfba0dabb3123567d89ae9965f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_questions_104K_further_p1_eval_jsonl",
+   "name": "data/further_histories/eval/questions_104K_further_p1.eval.jsonl",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/questions_104K_further_p1.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "9ba2e7d90b6367cceb19bcc3e4f488c2a9a2bea626a73715d8994619d326b356"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_corpus_104K_further_p1_json",
+   "name": "data/further_histories/reference/corpus_104K_further_p1.json",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/further_histories/reference/corpus_104K_further_p1.json",
+   "encodingFormat": "application/json",
+   "sha256": "5d66b6fa40fbf42c1fe2e88338dab7eb8d4ab178e729f860f373af73cd6a4784"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl",
+   "name": "data/further_histories/reference/questions_104K_further_p1.jsonl",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/further_histories/reference/questions_104K_further_p1.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "731f4977e9c511fda233e67d56038e351293edceb1e9408345bbe41800b5973e"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_corpus_104K_further_p2_eval_json",
+   "name": "data/further_histories/eval/corpus_104K_further_p2.eval.json",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/corpus_104K_further_p2.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "2bfd5aa303c4cb413914044b9cb70b492663415359f1a2370d7385bcf505b02e"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_questions_104K_further_p2_eval_jsonl",
+   "name": "data/further_histories/eval/questions_104K_further_p2.eval.jsonl",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/questions_104K_further_p2.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "2a5ace641d3173c978abde2d3f16639c4b8ab0e1009878a56fdb744e3e859ccb"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_corpus_104K_further_p2_json",
+   "name": "data/further_histories/reference/corpus_104K_further_p2.json",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/further_histories/reference/corpus_104K_further_p2.json",
+   "encodingFormat": "application/json",
+   "sha256": "06820f12b856dcfafbf3bd81917b9cd50cbd66a2fbc6147da40fcee714ca02ca"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl",
+   "name": "data/further_histories/reference/questions_104K_further_p2.jsonl",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/further_histories/reference/questions_104K_further_p2.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "bfe2e8c0fc035e122c29a9d80c11d8dfd5a2bd87a2ee4bd21fb4706397f162d5"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_corpus_104K_further_p3_eval_json",
+   "name": "data/further_histories/eval/corpus_104K_further_p3.eval.json",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/corpus_104K_further_p3.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "726ab8b398bb43c23304fee745eee7b627dd8aa7e37c568d27485a45fda31415"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_eval_questions_104K_further_p3_eval_jsonl",
+   "name": "data/further_histories/eval/questions_104K_further_p3.eval.jsonl",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/further_histories/eval/questions_104K_further_p3.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "10f82af18f41d3f82dd6a6bf0f4867f0b82a4940fb4c26dbc2e6478a73b1f875"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_corpus_104K_further_p3_json",
+   "name": "data/further_histories/reference/corpus_104K_further_p3.json",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/further_histories/reference/corpus_104K_further_p3.json",
+   "encodingFormat": "application/json",
+   "sha256": "6f3f0a9cabfe7c16eec6d880f35467d214c3e4cce06222ba6f92b374f98c59fc"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl",
+   "name": "data/further_histories/reference/questions_104K_further_p3.jsonl",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/further_histories/reference/questions_104K_further_p3.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "181d113547962d02064d46c945ec4a4e6bd40a5012aa8e80599b0f45f7a803bc"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_held_out_histories_eval_corpus_104K_held_out_eval_json",
+   "name": "data/held_out_histories/eval/corpus_104K_held_out.eval.json",
+   "description": "held-out set, 104K (30 histories, 120 questions): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/held_out_histories/eval/corpus_104K_held_out.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "72d5eac672dcfd67f5653b4096caa4263bc62b30ab3458a8ec1bbe4d78efdd9b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_held_out_histories_eval_questions_104K_held_out_eval_jsonl",
+   "name": "data/held_out_histories/eval/questions_104K_held_out.eval.jsonl",
+   "description": "held-out set, 104K (30 histories, 120 questions): questions without gold (read by a system under test)",
+   "contentUrl": "data/held_out_histories/eval/questions_104K_held_out.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "275bf1323eb37a7fb17e4208f90b5cf4ed93912ba4f3126441c7f3eb12d5d42b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_held_out_histories_reference_corpus_104K_held_out_json",
+   "name": "data/held_out_histories/reference/corpus_104K_held_out.json",
+   "description": "held-out set, 104K (30 histories, 120 questions): reference copy of the histories with the chain and the evidence positions (scoring only)",
+   "contentUrl": "data/held_out_histories/reference/corpus_104K_held_out.json",
+   "encodingFormat": "application/json",
+   "sha256": "c7d60bd93261ef9daf0916971d6c900ae89e0ba396af866b32a450ef927f8e6b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl",
+   "name": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "description": "held-out set, 104K (30 histories, 120 questions): reference copy of the questions with gold (scoring only)",
+   "contentUrl": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "f4cb0889f5dccba4259225384b1d3a6732c613126d16665363c48a50f5b66dd8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_evidence_only_eval_items_eval_jsonl",
+   "name": "data/evidence_only/eval/items.eval.jsonl",
+   "description": "evidence-only set (21,682 open items): items without gold (read by a system under test)",
+   "contentUrl": "data/evidence_only/eval/items.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "5d61c08e9bb0134ed527477b443589e7701daf4ff12aca61174cfafe989708c0"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_evidence_only_reference_items_jsonl",
+   "name": "data/evidence_only/reference/items.jsonl",
+   "description": "evidence-only set (21,682 open items): reference copy with gold and design labels (scoring only)",
+   "contentUrl": "data/evidence_only/reference/items.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "989d1b723fb7956a33d4aa4909816468a29a4cbc5109e52fa2bc212cbd5e267f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_evidence_only_eval_items_ablation_eval_jsonl",
+   "name": "data/evidence_only/eval/items_ablation.eval.jsonl",
+   "description": "evidence-only set, wording ablation (3,456 items): items without gold (read by a system under test)",
+   "contentUrl": "data/evidence_only/eval/items_ablation.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "b1331aaf9e9a2487ceab576d8332f9e4f0ddb572b03d158d55aae522aa1995fb"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_evidence_only_reference_items_ablation_jsonl",
+   "name": "data/evidence_only/reference/items_ablation.jsonl",
+   "description": "evidence-only set, wording ablation (3,456 items): reference copy with gold and design labels (scoring only)",
+   "contentUrl": "data/evidence_only/reference/items_ablation.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "6faee45e8b96963ccf7d7260e7e5474a67fde158aa247a718a7cdd6253bf79f3"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_value_on_date_eval_questions_104K_value_on_date_eval_jsonl",
+   "name": "data/value_on_date/eval/questions_104K_value_on_date.eval.jsonl",
+   "description": "value-on-date questions, core set (120): without gold (read by a system under test)",
+   "contentUrl": "data/value_on_date/eval/questions_104K_value_on_date.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "403741c7d8a5edaa1009e6ca815be3e90ca60f538959d7761dff04b4c4b4666d"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl",
+   "name": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "description": "value-on-date questions, core set (120): with gold and labels (scoring only)",
+   "contentUrl": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "35d0ad37277a2c68649eea410544d874c6d8634e0c80c5ea7cc6c04976437263"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_value_on_date_eval_questions_104K_held_out_value_on_date_eval_jsonl",
+   "name": "data/value_on_date/eval/questions_104K_held_out_value_on_date.eval.jsonl",
+   "description": "value-on-date questions, held-out set (150): without gold (read by a system under test)",
+   "contentUrl": "data/value_on_date/eval/questions_104K_held_out_value_on_date.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "92e5eec9938404e4d60fa539bcd8700755586783c59e59d1500e6bd4e7f90b14"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl",
+   "name": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "description": "value-on-date questions, held-out set (150): with gold and labels (scoring only)",
+   "contentUrl": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a0e53691dcd84343fcb81ab0c53319970a0635bcb73615ef7fd7ae8317ce8b08"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_recent_subset_104K_json",
+   "name": "data/reference/recent_subset_104K.json",
+   "description": "the recent-dates subset of the 144 histories at 104K (64 histories; defined after the runs, from session dates)",
+   "contentUrl": "data/reference/recent_subset_104K.json",
+   "encodingFormat": "application/json",
+   "sha256": "1208ddd3828c606845f7e85826b1c455a68dbbaeda0ad7213e75baed3cfed2f7"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_wikidata_links_jsonl",
+   "name": "data/reference/wikidata_links.jsonl",
+   "description": "Wikidata links of the values of the 174 chains: property IRI and reading window per chain, IRI of the item of each value (no item of a person, no statement id, no name)",
+   "contentUrl": "data/reference/wikidata_links.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "660c62a2e4b4d982a3bb59be25431dfd816a3b88adae6509bcdc6effd8f4a02e"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_eval_corpus_104K_clean_variant_eval_json",
+   "name": "data/clean_variant/eval/corpus_104K_clean_variant.eval.json",
+   "description": "clean variant of the core set at 104K (30 histories; a variant, not the primary set): histories without chain and evidence positions (read by a system under test)",
+   "contentUrl": "data/clean_variant/eval/corpus_104K_clean_variant.eval.json",
+   "encodingFormat": "application/json",
+   "sha256": "296a24d85e5446672fac50a2ce896522c36301b51b738126e551cd3a8309d8ab"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_eval_questions_104K_clean_variant_eval_jsonl",
+   "name": "data/clean_variant/eval/questions_104K_clean_variant.eval.jsonl",
+   "description": "questions of the clean variant (the 120 questions of the core set) without gold",
+   "contentUrl": "data/clean_variant/eval/questions_104K_clean_variant.eval.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "67a4da5befd9d4298eb5ef63cc7b8c8afa6127bdc625e7e42cb09f32fef9b0b8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_reference_corpus_104K_clean_variant_json",
+   "name": "data/clean_variant/reference/corpus_104K_clean_variant.json",
+   "description": "clean variant of the core set at 104K: reference copy of the histories with the chain (scoring only)",
+   "contentUrl": "data/clean_variant/reference/corpus_104K_clean_variant.json",
+   "encodingFormat": "application/json",
+   "sha256": "ff66d95590a1d315133cbf6fb5bfdd1804d6c727428945d219ab7e88a57942c8"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl",
+   "name": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "description": "questions of the clean variant with gold (the questions of the core set)",
+   "contentUrl": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "4ca0443d34bb0c0e2263eb0917a0477f8290c9a0df2f9105705c58b7d9edfb3a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_assistant_turns_jsonl",
+   "name": "data/clean_variant/assistant_turns.jsonl",
+   "description": "the 120 announcing turns of the clean variant: what was done after each, drafts drawn, sha1 of the new reply",
+   "contentUrl": "data/clean_variant/assistant_turns.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "2964bc1dd7078fc9e3a250cd0df1640ccfaf7b396412e9ad0637fda68e8a7653"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_clean_variant_removed_statements_jsonl",
+   "name": "data/clean_variant/removed_statements.jsonl",
+   "description": "the 830 filler statements removed in the clean variant: position in data/reference/corpus_104K.json, sha1 of the removed text (no text)",
+   "contentUrl": "data/clean_variant/removed_statements.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "6ee8b0fd110ae0a18444d63c7d2e2be2a8b2ea9197cc37639ffe9188ec7a4f5d"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "RESULTS_extra_md",
+   "name": "RESULTS_extra.md",
+   "description": "five descriptive scores of the shipped per-question rows (written by wikistate/extra_scores.py)",
+   "contentUrl": "RESULTS_extra.md",
+   "encodingFormat": "text/markdown",
+   "sha256": "30db32c30dec0ef7e119f9e013c3455ce0f15878e829f8ec91a3cfd05ee28939"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "START_HERE_md",
+   "name": "START_HERE.md",
+   "description": "one-page entry point for a new user",
+   "contentUrl": "START_HERE.md",
+   "encodingFormat": "text/markdown",
+   "sha256": "8afb2aedb277c96e7dac28346c69c3c34e263c502d317675752a09a13114ad19"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "data_reference_wikistate_chains_jsonld",
+   "name": "data/reference/wikistate_chains.jsonld",
+   "description": "the 174 chains as JSON-LD: schema.org roles that are Wikidata statement nodes, persons as blank nodes without identifiers, the Wikidata items of the values (no item of a person, no statement id, no end date)",
+   "contentUrl": "data/reference/wikistate_chains.jsonld",
+   "encodingFormat": "application/ld+json",
+   "sha256": "b338e3e9d4ad310db5c2a846b4d892beedfe4d8f6ef92fa419b31f5647e6ad8d"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "docs_BUILDING_HISTORIES_md",
+   "name": "docs/BUILDING_HISTORIES.md",
+   "description": "the experimental history builder",
+   "contentUrl": "docs/BUILDING_HISTORIES.md",
+   "encodingFormat": "text/markdown",
+   "sha256": "cdb92f7b805792e42f1340d9bf27c06df120399502a4a5dcc03b5bfc8bf9e551"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "docs_GLOSSARY_md",
+   "name": "docs/GLOSSARY.md",
+   "description": "the terms of RESULTS.md with the file that defines each",
+   "contentUrl": "docs/GLOSSARY.md",
+   "encodingFormat": "text/markdown",
+   "sha256": "c7104eff01746b8b726b070aab4487da3c88a3c9d7aa4b072713070b263be080"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "docs_WEB_LINKS_md",
+   "name": "docs/WEB_LINKS.md",
+   "description": "how the chains link to Wikidata and schema.org; the two Wikidata tools",
+   "contentUrl": "docs/WEB_LINKS.md",
+   "encodingFormat": "text/markdown",
+   "sha256": "819e5c7f2794dcc14687ef05764ab6e80ecf9e9eecef59c2169b78d628aded72"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_qvf_newest_value_only_104K_round1_jsonl",
+   "name": "outputs/core_additions/qvf/newest_value_only_104K_round1.jsonl",
+   "description": "per-question rows: QVF with a ledger that keeps only the newest value per slot (Table 4), round 1, core set, 104K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/qvf/newest_value_only_104K_round1.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "94041729f4d6bbcd20eb40601c92bccab02610636e47c51d62a9fee9d56bf0e6"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_qvf_newest_value_only_104K_round2_jsonl",
+   "name": "outputs/core_additions/qvf/newest_value_only_104K_round2.jsonl",
+   "description": "per-question rows: QVF with a ledger that keeps only the newest value per slot (Table 4), round 2, core set, 104K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/qvf/newest_value_only_104K_round2.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "c6d302881712145ae415deddd0dc6fd63b0ab5aed546d7cc3e30d6fc714faa73"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_gpt5mini_full_history_104K_jsonl",
+   "name": "outputs/core_additions/readers/gpt5mini_full_history_104K.jsonl",
+   "description": "per-question rows: GPT-5-mini on the complete history, core set, 104K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/gpt5mini_full_history_104K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "74e7d9d00b7aebea17bc58b5dcbe4a9d005d50fa9c6e6c686a7c4868e4b5a3fb"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_gpt5mini_full_history_14K_jsonl",
+   "name": "outputs/core_additions/readers/gpt5mini_full_history_14K.jsonl",
+   "description": "per-question rows: GPT-5-mini on the complete history, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/gpt5mini_full_history_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "eada9abe5b43b19230ead0c9247e06032f2f9ae534eba677002024ae2c006109"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_gpt5mini_full_history_42K_jsonl",
+   "name": "outputs/core_additions/readers/gpt5mini_full_history_42K.jsonl",
+   "description": "per-question rows: GPT-5-mini on the complete history, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/gpt5mini_full_history_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "adb22a7e5766c14020b20fd2c4cafc1c19cc9d43343b5f0c8dabdb1bed4e166b"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_sonnet5_full_history_104K_jsonl",
+   "name": "outputs/core_additions/readers/sonnet5_full_history_104K.jsonl",
+   "description": "per-question rows: Claude Sonnet 5 on the complete history, plain prompt, core set, 104K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/sonnet5_full_history_104K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "d57275612f85b8457cd1b191047f7db0339c553de52e8507794611da0acc7c85"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_sonnet5_full_history_14K_jsonl",
+   "name": "outputs/core_additions/readers/sonnet5_full_history_14K.jsonl",
+   "description": "per-question rows: Claude Sonnet 5 on the complete history, plain prompt, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/sonnet5_full_history_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "8be70bdba5a3796e61d7bff8f39104c75fde26d304d516e5cd6359057039a89f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_readers_sonnet5_full_history_42K_jsonl",
+   "name": "outputs/core_additions/readers/sonnet5_full_history_42K.jsonl",
+   "description": "per-question rows: Claude Sonnet 5 on the complete history, plain prompt, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/readers/sonnet5_full_history_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a60bf647f2f4c6f2559d277ea36db755f6b7ee363b2a92c4335c2814691f96e9"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_amem_uncut_14K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/amem_uncut_14K.jsonl",
+   "description": "per-question rows: A-MEM; first run; reading uncut, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/amem_uncut_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a35968cfdc93d6964604337a725bf6ca06e7cfe356e4e6bc26be5c30dc73becd"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_amem_uncut_42K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/amem_uncut_42K.jsonl",
+   "description": "per-question rows: A-MEM; first run; reading uncut, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/amem_uncut_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "0cc7e33031eac350f7c757e8b92de4ba99ebd6c5f8b1d1791ae51fcdc7ebb204"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_hipporag2_uncut_14K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/hipporag2_uncut_14K.jsonl",
+   "description": "per-question rows: HippoRAG 2; first run; reading uncut, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/hipporag2_uncut_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "7d48dcfbd43222fd090f1e6af67f9d69c3c4c882105079c0266026e47e98ca7c"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_hipporag2_uncut_42K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/hipporag2_uncut_42K.jsonl",
+   "description": "per-question rows: HippoRAG 2; first run; reading uncut, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/hipporag2_uncut_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "683e02786396f21ef6a51892aeb39c79070c230e48c40aa402a79d080f8a5d43"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_timeline_as_configured_14K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/timeline_as_configured_14K.jsonl",
+   "description": "per-question rows: Timeline in the style of TReMu (authors' re-implementation); first run; reading as configured, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/timeline_as_configured_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "79a9d6bceec3ec67ad3debe3f3fd36baf795611513adab944609e8263bad9dff"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_first_run_timeline_as_configured_42K_jsonl",
+   "name": "outputs/core_additions/systems/first_run/timeline_as_configured_42K.jsonl",
+   "description": "per-question rows: Timeline in the style of TReMu (authors' re-implementation); first run; reading as configured, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/first_run/timeline_as_configured_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "f1bfbf8018da38c8b0bfd7a28b708643513c91f8f44af2c23c1ab294f9b4efe1"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_atma_style_as_configured_14K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/atma_style_as_configured_14K.jsonl",
+   "description": "per-question rows: A-TMA-style (authors' re-implementation); rerun with the fixed adapters; reading as configured, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/atma_style_as_configured_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "94760d842ebf4d6d68169df20543b3bc792407aa1aedc0e2433c417ac52fed81"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_atma_style_as_configured_42K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/atma_style_as_configured_42K.jsonl",
+   "description": "per-question rows: A-TMA-style (authors' re-implementation); rerun with the fixed adapters; reading as configured, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/atma_style_as_configured_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "dbb8848a9497567c26414808b49a8f403052f4c9e695f052e2a4531da373d1e7"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_bm25_uncut_14K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/bm25_uncut_14K.jsonl",
+   "description": "per-question rows: BM25; rerun with the fixed adapters; reading uncut, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/bm25_uncut_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "43db54427d1e085c13e288a06f6dfedc24786e1507bb8756b300138f90db6624"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_bm25_uncut_42K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/bm25_uncut_42K.jsonl",
+   "description": "per-question rows: BM25; rerun with the fixed adapters; reading uncut, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/bm25_uncut_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "14ce2650ceae1fc0e22537492722071102b2b54569148cb20cd09621fc2adcad"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_letta_fs_as_configured_14K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/letta_fs_as_configured_14K.jsonl",
+   "description": "per-question rows: Letta-FS-style file agent (authors' re-implementation); rerun with the fixed adapters; reading as configured, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/letta_fs_as_configured_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "cff38cf6712803d876e7f077cb679e74f621249b8a536df28ff019f3625b57c3"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_letta_fs_as_configured_42K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/letta_fs_as_configured_42K.jsonl",
+   "description": "per-question rows: Letta-FS-style file agent (authors' re-implementation); rerun with the fixed adapters; reading as configured, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/letta_fs_as_configured_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "9432615847d6b74888975b8cd9fa268681fbf8e6a782fd92a08bb1c8f6c19260"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_mem0_as_configured_14K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/mem0_as_configured_14K.jsonl",
+   "description": "per-question rows: Mem0 (open-source release 2.0.16); rerun with the fixed adapters; reading as configured, core set, 14K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/mem0_as_configured_14K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "dc9af18ea597ad358632b79b6e5bc6f4bb7d412d5920c8329478247f53b78b2a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_core_additions_systems_rerun_mem0_as_configured_42K_jsonl",
+   "name": "outputs/core_additions/systems/rerun/mem0_as_configured_42K.jsonl",
+   "description": "per-question rows: Mem0 (open-source release 2.0.16); rerun with the fixed adapters; reading as configured, core set, 42K (a run that the paper reports)",
+   "contentUrl": "outputs/core_additions/systems/rerun/mem0_as_configured_42K.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "4ac9c08eb1f379d19544f4a05eb570b5ba030035c6d705ae72531bd2573dd6f4"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "outputs_held_out_additions_readers_gpt5mini_full_history_104K_held_out_jsonl",
+   "name": "outputs/held_out_additions/readers/gpt5mini_full_history_104K_held_out.jsonl",
+   "description": "per-question rows: GPT-5-mini on the complete history, held-out set, 104K (a run that the paper reports)",
+   "contentUrl": "outputs/held_out_additions/readers/gpt5mini_full_history_104K_held_out.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "57619e0755ccfe56db965dc78243f51040647633564bf475746edfe4c9645f02"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_build_history_py",
+   "name": "tests/test_build_history.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_build_history.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "09c5272cc6764dcd745413f58f90367f24337a07d6439e029a48f8067a7828f7"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_chains_to_jsonld_py",
+   "name": "tests/test_chains_to_jsonld.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_chains_to_jsonld.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "425cc6fcee4f0ff6c50fe6339ef31cec1a3a1e4aefa5ea18f82303f489d0819e"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_core_additions_rows_py",
+   "name": "tests/test_core_additions_rows.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_core_additions_rows.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "3ba558e8a46e0bc33449bcb1088e63ed3602150a9515871e6eef6e5b397a593f"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_decoded_turns_py",
+   "name": "tests/test_decoded_turns.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_decoded_turns.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "2c21d1709fcdc8e47b087dd04d396fe3d67cb5dcb8c17ea8441e3828a100ddfd"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_extra_scores_py",
+   "name": "tests/test_extra_scores.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_extra_scores.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "972c2557f70f10e1cd7e472dbcfc24338cb7b679e9e11fffac2796a4467da9e6"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tests_test_wikidata_chain_py",
+   "name": "tests/test_wikidata_chain.py",
+   "description": "zero-cost test of this package",
+   "contentUrl": "tests/test_wikidata_chain.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "cd58f81b244d6594cf9805384af193785cdcdc8c812d98a1a658398261ad4832"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tools_build_history_py",
+   "name": "tools/build_history.py",
+   "description": "experimental builder of histories in the format of the package",
+   "contentUrl": "tools/build_history.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "fa9757050751356631576a268c676b26e56c2dd28ac65526061704ad72b2785a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tools_chains_to_jsonld_py",
+   "name": "tools/chains_to_jsonld.py",
+   "description": "JSON-LD export of the 174 chains",
+   "contentUrl": "tools/chains_to_jsonld.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "0fcdd96eea227d38dbb08bd07bd5abbf4a8b3e7874bd067c40496a5b4eec776c"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "tools_wikidata_chain_py",
+   "name": "tools/wikidata_chain.py",
+   "description": "a chain from the Wikidata statements of an item and property that the user names",
+   "contentUrl": "tools/wikidata_chain.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "0b43861acde2e3d9420040138dc4550dce980ee26f1ff2d80cea41a7105917a1"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "wikistate_extra_scores_py",
+   "name": "wikistate/extra_scores.py",
+   "description": "writer and checker of RESULTS_extra.md",
+   "contentUrl": "wikistate/extra_scores.py",
+   "encodingFormat": "text/x-python",
+   "sha256": "374f9afe144c1c6c7897e1fa414b0a3d5cf84501cbe6fde48d33f4c1596a5f8b"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_14K_histories",
+   "name": "volume_14K_histories",
+   "description": "14K volume (144 histories, 576 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_14K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_14K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_14K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_14K_questions",
+   "name": "volume_14K_questions",
+   "description": "14K volume (144 histories, 576 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_14K_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_14K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_14K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_14K_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_14K_reference_histories",
+   "name": "volume_14K_reference_histories",
+   "description": "14K volume (144 histories, 576 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_14K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_14K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_14K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_14K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_14K_reference_questions",
+   "name": "volume_14K_reference_questions",
+   "description": "14K volume (144 histories, 576 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_14K_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_14K_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_14K_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_14K_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_14K_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_14K_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_42K_histories",
+   "name": "volume_42K_histories",
+   "description": "42K volume, core set (30 histories, 120 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_42K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_42K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_42K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_42K_questions",
+   "name": "volume_42K_questions",
+   "description": "42K volume, core set (30 histories, 120 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_42K_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_42K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_42K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_42K_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_42K_reference_histories",
+   "name": "volume_42K_reference_histories",
+   "description": "42K volume, core set (30 histories, 120 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_42K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_42K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_42K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_42K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_42K_reference_questions",
+   "name": "volume_42K_reference_questions",
+   "description": "42K volume, core set (30 histories, 120 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_42K_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_42K_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_42K_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_42K_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_42K_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_42K_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_104K_histories",
+   "name": "volume_104K_histories",
+   "description": "104K volume, core set (30 histories, 120 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_104K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_104K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_corpus_104K_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_104K_questions",
+   "name": "volume_104K_questions",
+   "description": "104K volume, core set (30 histories, 120 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_104K_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_104K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_104K_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_eval_questions_104K_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_104K_reference_histories",
+   "name": "volume_104K_reference_histories",
+   "description": "104K volume, core set (30 histories, 120 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_corpus_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "volume_104K_reference_questions",
+   "name": "volume_104K_reference_questions",
+   "description": "104K volume, core set (30 histories, 120 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_104K_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_104K_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_104K_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_104K_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "volume_104K_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_questions_104K_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p1_histories",
+   "name": "long_extension_p1_histories",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p1_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p1_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p1_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p1_questions",
+   "name": "long_extension_p1_questions",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p1_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p1_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p1_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p1_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p1_reference_histories",
+   "name": "long_extension_p1_reference_histories",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p1_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p1_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p1_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p1_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p1_reference_questions",
+   "name": "long_extension_p1_reference_questions",
+   "description": "long extension, 104K, part 1 of 3 (28 histories, 112 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p1_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p1_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p2_histories",
+   "name": "long_extension_p2_histories",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p2_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p2_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p2_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p2_questions",
+   "name": "long_extension_p2_questions",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p2_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p2_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p2_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p2_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p2_reference_histories",
+   "name": "long_extension_p2_reference_histories",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p2_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p2_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p2_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p2_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p2_reference_questions",
+   "name": "long_extension_p2_reference_questions",
+   "description": "long extension, 104K, part 2 of 3 (28 histories, 112 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p2_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p2_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p3_histories",
+   "name": "long_extension_p3_histories",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p3_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p3_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_corpus_104K_further_p3_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p3_questions",
+   "name": "long_extension_p3_questions",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p3_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p3_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p3_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_eval_questions_104K_further_p3_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p3_reference_histories",
+   "name": "long_extension_p3_reference_histories",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p3_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p3_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p3_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_corpus_104K_further_p3_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "long_extension_p3_reference_questions",
+   "name": "long_extension_p3_reference_questions",
+   "description": "long extension, 104K, part 3 of 3 (28 histories, 112 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "long_extension_p3_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_further_histories_reference_questions_104K_further_p3_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "held_out_histories",
+   "name": "held_out_histories",
+   "description": "held-out set, 104K (30 histories, 120 questions): histories (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_corpus_104K_held_out_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_corpus_104K_held_out_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_corpus_104K_held_out_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "held_out_questions",
+   "name": "held_out_questions",
+   "description": "held-out set, 104K (30 histories, 120 questions): questions (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_questions_104K_held_out_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_questions_104K_held_out_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_questions_104K_held_out_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_eval_questions_104K_held_out_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "held_out_reference_histories",
+   "name": "held_out_reference_histories",
+   "description": "held-out set, 104K (30 histories, 120 questions): histories with chains (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_corpus_104K_held_out_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_corpus_104K_held_out_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_corpus_104K_held_out_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_histories/chain",
+     "name": "chain",
+     "description": "the gold states: value, date, announcing sentence (state_span)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_corpus_104K_held_out_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "held_out_reference_questions",
+   "name": "held_out_reference_questions",
+   "description": "held-out set, 104K (30 histories, 120 questions): questions with gold (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "held_out_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_held_out_histories_reference_questions_104K_held_out_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "evidence_only_items",
+   "name": "evidence_only_items",
+   "description": "evidence-only set (21,682 open items) (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items/id",
+     "name": "id",
+     "description": "item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_eval_jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items/uid",
+     "name": "uid",
+     "description": "chain id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items/slot",
+     "name": "slot",
+     "description": "attribute",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_eval_jsonl"
+      },
+      "extract": {
+       "column": "slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items/question",
+     "name": "question",
+     "description": "question text",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items/packet",
+     "name": "packet",
+     "description": "the dated announcing lines of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_eval_jsonl"
+      },
+      "extract": {
+       "column": "packet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "evidence_only_items_reference",
+   "name": "evidence_only_items_reference",
+   "description": "evidence-only set (21,682 open items) (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/id",
+     "name": "id",
+     "description": "item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/uid",
+     "name": "uid",
+     "description": "chain id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/slot",
+     "name": "slot",
+     "description": "attribute",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/question",
+     "name": "question",
+     "description": "question text",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/packet",
+     "name": "packet",
+     "description": "the dated announcing lines of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "packet"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/qtype",
+     "name": "qtype",
+     "description": "question type",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/reference_date",
+     "name": "reference_date",
+     "description": "reference date of the question",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "reference_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_reference/gold",
+     "name": "gold",
+     "description": "gold answer",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "evidence_only_items_ablation",
+   "name": "evidence_only_items_ablation",
+   "description": "evidence-only set, wording ablation (3,456 items) (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation/id",
+     "name": "id",
+     "description": "item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_ablation_eval_jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation/uid",
+     "name": "uid",
+     "description": "chain id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_ablation_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation/slot",
+     "name": "slot",
+     "description": "attribute",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_ablation_eval_jsonl"
+      },
+      "extract": {
+       "column": "slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation/question",
+     "name": "question",
+     "description": "question text",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_ablation_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation/packet",
+     "name": "packet",
+     "description": "the dated announcing lines of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_eval_items_ablation_eval_jsonl"
+      },
+      "extract": {
+       "column": "packet"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "evidence_only_items_ablation_reference",
+   "name": "evidence_only_items_ablation_reference",
+   "description": "evidence-only set, wording ablation (3,456 items) (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/id",
+     "name": "id",
+     "description": "item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/uid",
+     "name": "uid",
+     "description": "chain id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/slot",
+     "name": "slot",
+     "description": "attribute",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/question",
+     "name": "question",
+     "description": "question text",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/packet",
+     "name": "packet",
+     "description": "the dated announcing lines of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "packet"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/qtype",
+     "name": "qtype",
+     "description": "question type",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/reference_date",
+     "name": "reference_date",
+     "description": "reference date of the question",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "reference_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "evidence_only_items_ablation_reference/gold",
+     "name": "gold",
+     "description": "gold answer",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_evidence_only_reference_items_ablation_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "value_on_date_questions",
+   "name": "value_on_date_questions",
+   "description": "value-on-date questions, core set (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_questions/qid",
+     "name": "qid",
+     "description": "question id: <uid>_vod_s<state index>",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_questions/qtype",
+     "name": "qtype",
+     "description": "value_on_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_questions/question",
+     "name": "question",
+     "description": "question text with today's date and the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "value_on_date_reference_questions",
+   "name": "value_on_date_reference_questions",
+   "description": "value-on-date questions, core set (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/qid",
+     "name": "qid",
+     "description": "question id: <uid>_vod_s<state index>",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/qtype",
+     "name": "qtype",
+     "description": "value_on_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/question",
+     "name": "question",
+     "description": "question text with today's date and the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/gold",
+     "name": "gold",
+     "description": "gold value",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/reference_date",
+     "name": "reference_date",
+     "description": "the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "reference_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/pos",
+     "name": "pos",
+     "description": "position of the date in the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "pos"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_reference_questions/state_index",
+     "name": "state_index",
+     "description": "index of the gold state in the chain",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "state_index"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "value_on_date_held_out_questions",
+   "name": "value_on_date_held_out_questions",
+   "description": "value-on-date questions, held-out set (eval copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_held_out_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_questions/qid",
+     "name": "qid",
+     "description": "question id: <uid>_vod_s<state index>",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_held_out_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_questions/qtype",
+     "name": "qtype",
+     "description": "value_on_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_held_out_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_questions/question",
+     "name": "question",
+     "description": "question text with today's date and the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_eval_questions_104K_held_out_value_on_date_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "value_on_date_held_out_reference_questions",
+   "name": "value_on_date_held_out_reference_questions",
+   "description": "value-on-date questions, held-out set (reference copy)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/qid",
+     "name": "qid",
+     "description": "question id: <uid>_vod_s<state index>",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/qtype",
+     "name": "qtype",
+     "description": "value_on_date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/question",
+     "name": "question",
+     "description": "question text with today's date and the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/gold",
+     "name": "gold",
+     "description": "gold value",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/reference_date",
+     "name": "reference_date",
+     "description": "the asked date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "reference_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/pos",
+     "name": "pos",
+     "description": "position of the date in the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "pos"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "value_on_date_held_out_reference_questions/state_index",
+     "name": "state_index",
+     "description": "index of the gold state in the chain",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "data_value_on_date_reference_questions_104K_held_out_value_on_date_jsonl"
+      },
+      "extract": {
+       "column": "state_index"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "recent_subset_104K",
+   "name": "recent_subset_104K",
+   "description": "rule, cut-off and history ids of the recent-dates subset",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "recent_subset_104K/rule",
+     "name": "rule",
+     "description": "selection rule",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_recent_subset_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$.rule"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "recent_subset_104K/cut_off",
+     "name": "cut_off",
+     "description": "cut-off date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_recent_subset_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$.cut_off"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "recent_subset_104K/uids",
+     "name": "uids",
+     "description": "history ids by set",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_recent_subset_104K_json"
+      },
+      "extract": {
+       "jsonPath": "$.uids"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "wikidata_links",
+   "name": "wikidata_links",
+   "description": "Wikidata links of the values of the 174 chains",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/set",
+     "name": "set",
+     "description": "144_chains or held_out",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "set"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/property",
+     "name": "property",
+     "description": "IRI of the Wikidata property of the chain (wdt: namespace)",
+     "dataType": "sc:URL",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "property"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/read_window",
+     "name": "read_window",
+     "description": "from, to, time zone, basis and method of the reading of Wikidata (public API, no dump)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "read_window"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/subject_kind_check",
+     "name": "subject_kind_check",
+     "description": "character_of_a_novel, not_checked_one_by_one or not_checked",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "subject_kind_check"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "wikidata_links/states",
+     "name": "states",
+     "description": "per state: chain_index, value, start_date, synthetic_day, date_precision, value_item (IRI of the Wikidata item of the value, wd: namespace)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_reference_wikidata_links_jsonl"
+      },
+      "extract": {
+       "column": "states"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_histories",
+   "name": "clean_variant_histories",
+   "description": "clean variant of the core set at 104K (30 histories; a variant, not the primary set): histories without chain and evidence positions (read by a system under test)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_histories/uid",
+     "name": "uid",
+     "description": "history id: wiki<property><index>; no Wikidata item id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_corpus_104K_clean_variant_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_histories/slot",
+     "name": "slot",
+     "description": "attribute of the chain",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_corpus_104K_clean_variant_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].slot"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions (date, turns) in order",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_corpus_104K_clean_variant_eval_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_questions",
+   "name": "clean_variant_questions",
+   "description": "questions of the clean variant (the 120 questions of the core set) without gold",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_questions_104K_clean_variant_eval_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_questions_104K_clean_variant_eval_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_questions_104K_clean_variant_eval_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_eval_questions_104K_clean_variant_eval_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_reference_histories",
+   "name": "clean_variant_reference_histories",
+   "description": "clean variant of the core set at 104K: reference copy of the histories with the chain (scoring only)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_histories/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_corpus_104K_clean_variant_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_histories/chain",
+     "name": "chain",
+     "description": "states: value, date, announcing sentence",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_corpus_104K_clean_variant_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].chain"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_histories/sessions",
+     "name": "sessions",
+     "description": "dated chat sessions with the index of the state each announces",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_corpus_104K_clean_variant_json"
+      },
+      "extract": {
+       "jsonPath": "$[*].sessions"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_reference_questions",
+   "name": "clean_variant_reference_questions",
+   "description": "questions of the clean variant with gold (the questions of the core set)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_questions/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_questions/qid",
+     "name": "qid",
+     "description": "question id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl"
+      },
+      "extract": {
+       "column": "qid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_questions/qtype",
+     "name": "qtype",
+     "description": "question type (four types)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl"
+      },
+      "extract": {
+       "column": "qtype"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_questions/question",
+     "name": "question",
+     "description": "question text with its reference date",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl"
+      },
+      "extract": {
+       "column": "question"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_reference_questions/gold",
+     "name": "gold",
+     "description": "gold answer (an integer or a value string)",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_reference_questions_104K_clean_variant_jsonl"
+      },
+      "extract": {
+       "column": "gold"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_assistant_turns",
+   "name": "clean_variant_assistant_turns",
+   "description": "the 120 announcing turns of the clean variant: what was done after each, drafts drawn, sha1 of the new reply",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/session_index",
+     "name": "session_index",
+     "description": "index of the session",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "session_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/announcing_turn_index",
+     "name": "announcing_turn_index",
+     "description": "index of the announcing user turn",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "announcing_turn_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/turn_index",
+     "name": "turn_index",
+     "description": "index of the new or rewritten assistant turn",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "turn_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/kind",
+     "name": "kind",
+     "description": "replace or append",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "kind"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/outcome",
+     "name": "outcome",
+     "description": "replaced, appended or no_reply_added",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "outcome"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/drafts_first_pass",
+     "name": "drafts_first_pass",
+     "description": "drafts drawn in the first pass",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "drafts_first_pass"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/drafts_drawn_again",
+     "name": "drafts_drawn_again",
+     "description": "drafts drawn again after the release check",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "drafts_drawn_again"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/model",
+     "name": "model",
+     "description": "model that wrote the reply",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "model"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_assistant_turns/text_sha1",
+     "name": "text_sha1",
+     "description": "sha1 of the new reply",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_assistant_turns_jsonl"
+      },
+      "extract": {
+       "column": "text_sha1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "clean_variant_removed_statements",
+   "name": "clean_variant_removed_statements",
+   "description": "the 830 filler statements removed in the clean variant: position in data/reference/corpus_104K.json, sha1 of the removed text (no text)",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/uid",
+     "name": "uid",
+     "description": "history id",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "uid"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/session_index",
+     "name": "session_index",
+     "description": "index of the session",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "session_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/session_kind",
+     "name": "session_kind",
+     "description": "filler, announcing or companion",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "session_kind"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/turn_index",
+     "name": "turn_index",
+     "description": "index of the user turn",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "turn_index"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/deletion_group",
+     "name": "deletion_group",
+     "description": "group of touching statements removed together",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "deletion_group"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/deletion_start",
+     "name": "deletion_start",
+     "description": "start of the removed range in the turn content",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "deletion_start"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/deletion_end",
+     "name": "deletion_end",
+     "description": "end of the removed range",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "deletion_end"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/deleted_text_sha1",
+     "name": "deleted_text_sha1",
+     "description": "sha1 of the removed text",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "deleted_text_sha1"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "clean_variant_removed_statements/turn_empty_after",
+     "name": "turn_empty_after",
+     "description": "whether the turn became empty",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "data_clean_variant_removed_statements_jsonl"
+      },
+      "extract": {
+       "column": "turn_empty_after"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

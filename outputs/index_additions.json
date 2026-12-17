@@ -1,0 +1,500 @@
+{
+ "what": "files added after outputs/index.json was frozen; the row files are read by wikistate/results_table.py",
+ "files": [
+  {
+   "path": "outputs/value_on_date/rows/qvf_104K_value_on_date_run1.jsonl",
+   "set": "core set, 104K, value-on-date questions",
+   "name": "reference design of the paper (QVF), one read",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/haiku_full_history_104K_value_on_date.jsonl",
+   "set": "core set, 104K, value-on-date questions",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/question_blind_rule3_104K_value_on_date.jsonl",
+   "set": "core set, 104K, value-on-date questions",
+   "name": "question-blind rule 3 + Claude Haiku 4.5",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/haiku_full_history_42K_value_on_date.jsonl",
+   "set": "core set, 42K, value-on-date questions",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/haiku_full_history_14K_value_on_date.jsonl",
+   "set": "core set, 14K, value-on-date questions",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/qvf_104K_held_out_value_on_date_run1.jsonl",
+   "set": "held-out set, 104K, value-on-date questions",
+   "name": "reference design of the paper (QVF), one read",
+   "questions": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/value_on_date/rows/haiku_full_history_104K_held_out_value_on_date.jsonl",
+   "set": "held-out set, 104K, value-on-date questions",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/further_histories/qvf/rows/qvf_104K_further_run1.jsonl",
+   "set": "long extension, 104K",
+   "name": "reference design of the paper (QVF), first read",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/qvf/rows/qvf_104K_further_run2.jsonl",
+   "set": "long extension, 104K",
+   "name": "reference design of the paper (QVF), second read",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/readers/haiku_full_history_104K_further.jsonl",
+   "set": "long extension, 104K",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/readers/question_blind_rule3_104K_further.jsonl",
+   "set": "long extension, 104K",
+   "name": "question-blind rule 3 + Claude Haiku 4.5",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/readers/gpt5mini_full_history_104K_further.jsonl",
+   "set": "long extension, 104K",
+   "name": "GPT-5-mini on the complete history",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/systems/bm25_104K_further.jsonl",
+   "set": "long extension, 104K",
+   "name": "BM25 (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/further_histories/systems/txtai_104K_further.jsonl",
+   "set": "long extension, 104K",
+   "name": "txtai (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": [
+    "data/further_histories/reference/questions_104K_further_p1.jsonl",
+    "data/further_histories/reference/questions_104K_further_p2.jsonl",
+    "data/further_histories/reference/questions_104K_further_p3.jsonl"
+   ],
+   "corpus": [
+    "data/further_histories/reference/corpus_104K_further_p1.json",
+    "data/further_histories/reference/corpus_104K_further_p2.json",
+    "data/further_histories/reference/corpus_104K_further_p3.json"
+   ]
+  },
+  {
+   "path": "outputs/held_out_additions/readers/question_blind_rule3_104K_held_out.jsonl",
+   "set": "held-out set, 104K",
+   "name": "question-blind rule 3 + Claude Haiku 4.5",
+   "questions": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/held_out_additions/systems/bm25_104K_held_out.jsonl",
+   "set": "held-out set, 104K",
+   "name": "BM25 (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/held_out_additions/systems/txtai_104K_held_out.jsonl",
+   "set": "held-out set, 104K",
+   "name": "txtai (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/analyses/hard_negatives/rows/haiku_full_history_104K_unchanged.jsonl",
+   "set": "core set, 104K, hard-negative comparison",
+   "name": "Claude Haiku 4.5 on the full history, unchanged (same-day control)",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/analyses/hard_negatives/rows/haiku_full_history_104K_no_hard_negatives.jsonl",
+   "set": "core set, 104K, hard-negative comparison",
+   "name": "Claude Haiku 4.5 on the full history, all hard negatives removed",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/analyses/hard_negatives/rows/haiku_full_history_104K_hard_negatives_at_14K_count.jsonl",
+   "set": "core set, 104K, hard-negative comparison",
+   "name": "Claude Haiku 4.5 on the full history, hard negatives cut to the 14K count",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/value_on_date/reference_lines/bm25_104K_value_on_date.jsonl",
+   "set": "core set, 104K, value-on-date questions",
+   "name": "BM25 (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/value_on_date/reference_lines/bm25_104K_held_out_value_on_date.jsonl",
+   "set": "held-out set, 104K, value-on-date questions",
+   "name": "BM25 (ten whole sessions, chat prompt, Claude Haiku 4.5)",
+   "questions": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/value_on_date/reference_lines/question_blind_rule3_104K_held_out_value_on_date.jsonl",
+   "set": "held-out set, 104K, value-on-date questions",
+   "name": "question-blind rule 3 + Claude Haiku 4.5",
+   "questions": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/clean_variant/rows/qvf_104K_clean_variant_run1.jsonl",
+   "set": "clean variant of the core set, 104K",
+   "name": "reference design of the paper (QVF), first read",
+   "questions": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "corpus": "data/clean_variant/reference/corpus_104K_clean_variant.json"
+  },
+  {
+   "path": "outputs/clean_variant/rows/qvf_104K_clean_variant_run2.jsonl",
+   "set": "clean variant of the core set, 104K",
+   "name": "reference design of the paper (QVF), second read",
+   "questions": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "corpus": "data/clean_variant/reference/corpus_104K_clean_variant.json"
+  },
+  {
+   "path": "outputs/clean_variant/rows/haiku_full_history_104K_clean_variant.jsonl",
+   "set": "clean variant of the core set, 104K",
+   "name": "Claude Haiku 4.5 on the full history, plain prompt",
+   "questions": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "corpus": "data/clean_variant/reference/corpus_104K_clean_variant.json"
+  },
+  {
+   "path": "outputs/clean_variant/rows/question_blind_rule3_104K_clean_variant.jsonl",
+   "set": "clean variant of the core set, 104K",
+   "name": "question-blind rule 3 + Claude Haiku 4.5",
+   "questions": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "corpus": "data/clean_variant/reference/corpus_104K_clean_variant.json"
+  },
+  {
+   "path": "outputs/clean_variant/rows/bm25_104K_clean_variant.jsonl",
+   "set": "clean variant of the core set, 104K",
+   "name": "BM25 (ten whole sessions) + Claude Haiku 4.5",
+   "questions": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "corpus": "data/clean_variant/reference/corpus_104K_clean_variant.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/gpt5mini_full_history_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "GPT-5-mini on the complete history",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/gpt5mini_full_history_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "GPT-5-mini on the complete history",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/gpt5mini_full_history_104K.jsonl",
+   "set": "core set, 104K",
+   "name": "GPT-5-mini on the complete history",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/held_out_additions/readers/gpt5mini_full_history_104K_held_out.jsonl",
+   "set": "held-out set, 104K",
+   "name": "GPT-5-mini on the complete history",
+   "questions": "data/held_out_histories/reference/questions_104K_held_out.jsonl",
+   "corpus": "data/held_out_histories/reference/corpus_104K_held_out.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/timeline_as_configured_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "Timeline in the style of TReMu (authors' re-implementation); first run; reading as configured",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/letta_fs_as_configured_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "Letta-FS-style file agent (authors' re-implementation); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/atma_style_as_configured_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "A-TMA-style (authors' re-implementation); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/mem0_as_configured_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "Mem0 (open-source release 2.0.16); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/hipporag2_uncut_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "HippoRAG 2; first run; reading uncut",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/bm25_uncut_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "BM25; rerun with the fixed adapters; reading uncut",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/amem_uncut_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "A-MEM; first run; reading uncut",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/timeline_as_configured_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "Timeline in the style of TReMu (authors' re-implementation); first run; reading as configured",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/letta_fs_as_configured_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "Letta-FS-style file agent (authors' re-implementation); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/atma_style_as_configured_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "A-TMA-style (authors' re-implementation); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/mem0_as_configured_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "Mem0 (open-source release 2.0.16); rerun with the fixed adapters; reading as configured",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/hipporag2_uncut_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "HippoRAG 2; first run; reading uncut",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/rerun/bm25_uncut_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "BM25; rerun with the fixed adapters; reading uncut",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/systems/first_run/amem_uncut_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "A-MEM; first run; reading uncut",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/qvf/newest_value_only_104K_round1.jsonl",
+   "set": "core set, 104K",
+   "name": "QVF with a ledger that keeps only the newest value per slot (Table 4), round 1",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/core_additions/qvf/newest_value_only_104K_round2.jsonl",
+   "set": "core set, 104K",
+   "name": "QVF with a ledger that keeps only the newest value per slot (Table 4), round 2",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/sonnet5_full_history_14K.jsonl",
+   "set": "core set, 14K",
+   "name": "Claude Sonnet 5 on the complete history, plain prompt",
+   "questions": "data/reference/questions_14K.jsonl",
+   "corpus": "data/reference/corpus_14K.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/sonnet5_full_history_42K.jsonl",
+   "set": "core set, 42K",
+   "name": "Claude Sonnet 5 on the complete history, plain prompt",
+   "questions": "data/reference/questions_42K.jsonl",
+   "corpus": "data/reference/corpus_42K.json"
+  },
+  {
+   "path": "outputs/core_additions/readers/sonnet5_full_history_104K.jsonl",
+   "set": "core set, 104K",
+   "name": "Claude Sonnet 5 on the complete history, plain prompt",
+   "questions": "data/reference/questions_104K.jsonl",
+   "corpus": "data/reference/corpus_104K.json"
+  }
+ ],
+ "other_files": [
+  {
+   "path": "data/reference/recent_subset_104K.json",
+   "kind": "document",
+   "what": "the recent-dates subset of the 144 histories at 104K (every session on or after 1990-01-01; 64 histories), defined after the reported runs from session dates only"
+  },
+  {
+   "path": "data/value_on_date/README.md",
+   "kind": "document",
+   "what": "what the value-on-date questions are, how they were built and scored, and their rows"
+  },
+  {
+   "path": "data/value_on_date/eval/questions_104K_held_out_value_on_date.eval.jsonl",
+   "kind": "question_file",
+   "what": "questions of the value-on-date type on the held-out set at 104K (150, one per chain state; evaluation copy without gold), rendered on 2026-12-17 with the same template"
+  },
+  {
+   "path": "data/value_on_date/eval/questions_104K_value_on_date.eval.jsonl",
+   "kind": "question_file",
+   "what": "questions of the value-on-date type on the core set at 104K (120, one per chain state; evaluation copy without gold), built on 2026-12-17 from items of the evidence-only set with two mechanical replacements of the wording"
+  },
+  {
+   "path": "data/value_on_date/reference/questions_104K_held_out_value_on_date.jsonl",
+   "kind": "question_file",
+   "what": "reference copy of the value-on-date questions on the held-out set (gold, reference date, position and design labels)"
+  },
+  {
+   "path": "data/value_on_date/reference/questions_104K_value_on_date.jsonl",
+   "kind": "question_file",
+   "what": "reference copy of the value-on-date questions on the core set (gold, reference date, position and design labels)"
+  },
+  {
+   "path": "outputs/analyses/hard_negatives/README.md",
+   "kind": "document",
+   "what": "the hard-negative comparison of 2026-12-17: conditions, files and results"
+  },
+  {
+   "path": "outputs/analyses/hard_negatives/removed_lines.jsonl",
+   "kind": "document",
+   "what": "where each hard-negative line removed in the hard-negative comparison stands in the 104K reference corpus (history, session, turn, character offset, length, sha1 of the line)"
+  },
+  {
+   "path": "outputs/systems/audit/model_assisted_check_240.jsonl",
+   "kind": "document",
+   "what": "rows of the model-assisted check of the store audit (Claude Opus 5 read the reader input of 240 sampled wrong answers, run on 2026-12-17); not a human check"
+  },
+  {
+   "path": "data/clean_variant/reference/corpus_104K_clean_variant.json",
+   "kind": "corpus_file",
+   "what": "clean variant of the core set at 104K (30 histories): reference copy of the histories with the chain, version 2 of the variant (830 model-flagged filler statements removed; an assistant reply written by Claude Opus 5 after 117 of the 120 announcing turns)"
+  },
+  {
+   "path": "data/clean_variant/eval/corpus_104K_clean_variant.eval.json",
+   "kind": "corpus_file",
+   "what": "clean variant of the core set at 104K (30 histories): histories without chain and evidence positions (read by a system under test)"
+  },
+  {
+   "path": "data/clean_variant/reference/questions_104K_clean_variant.jsonl",
+   "kind": "question_file",
+   "what": "questions of the clean variant with gold (byte copy of data/reference/questions_104K.jsonl)"
+  },
+  {
+   "path": "data/clean_variant/eval/questions_104K_clean_variant.eval.jsonl",
+   "kind": "question_file",
+   "what": "questions of the clean variant without gold (byte copy of data/eval/questions_104K.eval.jsonl)"
+  },
+  {
+   "path": "data/clean_variant/assistant_turns.jsonl",
+   "kind": "document",
+   "what": "the 120 announcing turns of the clean variant: what was done after each (reply replaced, reply appended, or no reply added), how many drafts were drawn, sha1 of the new reply"
+  },
+  {
+   "path": "data/clean_variant/removed_statements.jsonl",
+   "kind": "document",
+   "what": "the 830 filler statements removed in the clean variant: position in data/reference/corpus_104K.json and sha1 of the removed text (no text)"
+  },
+  {
+   "path": "data/clean_variant/README.md",
+   "kind": "document",
+   "what": "what the clean variant of the core set is, how it was made, and its reference rows"
+  }
+ ]
+}

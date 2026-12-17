@@ -1,0 +1,2860 @@
+{
+ "what": "map under which the code of systems_reference that was copied from an origin file (units, patched methods, fragments) equals the code that ran, down to the syntax tree (ast.dump, attributes excluded), up to the listed normalisation; the entries of new_code have no origin and are not compared; see docs/SYSTEMS_REFERENCE.md, section 7",
+ "normalisation": [
+  "docstrings are removed on both sides (they are rewritten in English); comments are not part of the tree",
+  "origin side only: renames of names, definitions and parameters ('renames'); origin sub-expressions replaced by package expressions ('subst'); origin statements replaced ('stmt_subst') or removed ('drop_stmts'); parameters present on one side only ('package_only_args', 'origin_only_args'); string constants mapped by the label map ('label_map': true)",
+  "patched methods: the origin method source (as inspect.getsource + dedent gives it) with the listed substitutions applied once each, then renamed; its sha256 is compared with the sha256 recorded when the patch was built (before the rerun; 13 records) where one exists",
+  "patch kinds: 'rerun_fix' is a fixed method of the rerun of 2026-10-05, built from the literals of a fix file (F3-F9; for the uncut reading of a fixed method also of an uncut-patch file); 'uncut' is the uncut reading of the first run of 2026-10-01, built from the literals of an uncut-patch file (U1, U2); 'literals_from' names the files the substitution literals are read from",
+  "fragments: every statement of the package function, except the listed package-only statements, occurs in the origin scope in the same order; the origin statements from the first to the last matched one ('origin_range') are matched, inside a matched statement, or listed under 'omitted' with the reason",
+  "free names: see 'bindings'",
+  "an origin string that is not English or names an internal label is not printed ('not printed'); the label map gives the English label only"
+ ],
+ "origins": {
+  "H1": {
+   "role": "harness of the Mem0 and timeline runs (reader loop, Mem0 and timeline adapters)",
+   "sha256": "19288221fd3cd97e1e0234ab50e8f1b7eec9f9ece8f1f6dbaa9f2b1c0a9e3714",
+   "lines": 313,
+   "pinned_before_its_run": true
+  },
+  "H2": {
+   "role": "harness of the A-MEM, BM25, lgstore and txtai runs",
+   "sha256": "b863e68393091fe1d3554ecc6959aa6b9ef9823eee391fd4deaff38e75fce69e",
+   "lines": 562,
+   "pinned_before_its_run": true
+  },
+  "H3": {
+   "role": "harness of the Graphiti, Engram, A-TMA-style, MemoryBank-style and ConvMemory v3 runs",
+   "sha256": "a16047850acb7b739ddff250342fd4b62c7ee484def0d3cd4e0c6c34a50d939d",
+   "lines": 1078,
+   "pinned_before_its_run": true
+  },
+  "H4": {
+   "role": "harness of the HippoRAG 2 runs",
+   "sha256": "238b957db02be0cfc502528f2dbe5e454feaaeee6af63968da1c973109eed75b",
+   "lines": 343,
+   "pinned_before_its_run": true
+  },
+  "H5": {
+   "role": "harness of the Letta-FS runs",
+   "sha256": "f07cb5b03154c665bd3dd839ccc0a44581431a476de1bbc4dba2cdbd22f50d54",
+   "lines": 289,
+   "pinned_before_its_run": true
+  },
+  "W1": {
+   "role": "per-unit wrapper (Graphiti INSTALL patch; reader-input text of the agent)",
+   "sha256": "b98ae04daafeb60c4215f200423c8ff6ea3c45b6804e3d4509527f248b4185c5",
+   "lines": 646,
+   "pinned_before_its_run": true
+  },
+  "C1": {
+   "role": "systems runner (run table of the thirteen systems)",
+   "sha256": "e5ba8ab6a56a7f89991062bae8250f0fb0ba2ab5d4d3979d5b930c30419d70a7",
+   "lines": 1201,
+   "pinned_before_its_run": true
+  },
+  "U1": {
+   "role": "uncut reading: substitution literals for the H2 classes",
+   "sha256": "3a64e6705e57086f30b53d54e9bf2c68acd094974f04bddfb050c800f14513d8",
+   "lines": 66,
+   "pinned_before_its_run": true
+  },
+  "U2": {
+   "role": "uncut reading: substitution literals for the H3 classes",
+   "sha256": "ebc51d7bb593785f24c94c076c35e81dab2584947d9b279c88baa7ae0dbe071b",
+   "lines": 57,
+   "pinned_before_its_run": true
+  },
+  "F0": {
+   "role": "rerun: literal patch helper",
+   "sha256": "1b402801ee2c94325db9afe0f3e4a16beaaae5f1725c9271ebfc369e7ab377dd",
+   "lines": 84,
+   "pinned_before_its_run": true
+  },
+  "F1": {
+   "role": "rerun: shared constants",
+   "sha256": "dc19a7d5206b4db7d16062e64c9d73435c6a93ea421aa9c3e3ff71a669e90b46",
+   "lines": 633,
+   "pinned_before_its_run": true
+  },
+  "F2": {
+   "role": "rerun: runner (reader request)",
+   "sha256": "08b4bb799c7f7a9ae3183ad6fd556cc320755b56e593c155ed1299ea6cdcd288",
+   "lines": 1390,
+   "pinned_before_its_run": true
+  },
+  "F3": {
+   "role": "rerun: Mem0 fix",
+   "sha256": "b66667065449ccc597b3a7f2442620d46f04d67e759eaeff281d2be6bb9f79e6",
+   "lines": 147,
+   "pinned_before_its_run": true
+  },
+  "F4": {
+   "role": "rerun: Engram fix",
+   "sha256": "845d624a677b9dd61134a988100e54f7dde1d5da87567d351fcd7f93552b869b",
+   "lines": 102,
+   "pinned_before_its_run": true
+  },
+  "F5": {
+   "role": "rerun: BM25 fix",
+   "sha256": "acb5f9f4f7784699c525c5cbb665156e698f76a1b8cb9de30545bad949d6a8d0",
+   "lines": 85,
+   "pinned_before_its_run": true
+  },
+  "F6": {
+   "role": "rerun: ConvMemory v3 fix",
+   "sha256": "34fd4e89651b972d1e2af715625f47fe12f7b4e057574a747c17c74d0dfdaae6",
+   "lines": 126,
+   "pinned_before_its_run": true
+  },
+  "F7": {
+   "role": "rerun: MemoryBank-style fix",
+   "sha256": "5d14a9187da2c86265429eff54af160f00766bebbbc7cad7420c3ff40c7927c6",
+   "lines": 180,
+   "pinned_before_its_run": true
+  },
+  "F8": {
+   "role": "rerun: A-TMA-style fix",
+   "sha256": "fd703a59f7ea7a1c587c81b7d8c4e3813f429dfda1293e41f2fa7817a9ac6888",
+   "lines": 230,
+   "pinned_before_its_run": true
+  },
+  "F9": {
+   "role": "rerun: Letta-FS fix",
+   "sha256": "144bd52c6139c0a21c4e97d3d66c2fa5490e9ce888610d483fe6b9d4f0e0622a",
+   "lines": 140,
+   "pinned_before_its_run": true
+  },
+  "F10": {
+   "role": "rerun: audit merge",
+   "sha256": "fc676d0cbe32ec93952b074b58cb6f66690e0cbcc046634f4967de9a6587a1f4",
+   "lines": 146,
+   "pinned_before_its_run": true
+  },
+  "N1": {
+   "role": "neutral prompt constants",
+   "sha256": "522ad13a3bc45cefc6f3bce86db99a43886d4b24d423fc9d518e4fa03cd76a5f",
+   "lines": 260,
+   "pinned_before_its_run": true
+  },
+  "N2": {
+   "role": "neutral request with a cached prefix block",
+   "sha256": "fa104d7488cd71325b7f371d07f733d1226faaa5946df5dbe1a931063ea70f98",
+   "lines": 448,
+   "pinned_before_its_run": true
+  },
+  "N3": {
+   "role": "neutral request builder",
+   "sha256": "0c571bfb79dc95093187ef1e3c31b04eecfe1f5a0b6f8e1180293dea8e4c1907",
+   "lines": 507,
+   "pinned_before_its_run": true
+  },
+  "N4": {
+   "role": "neutral re-read: shared module (MEMORIES template of the chat prompt)",
+   "sha256": "84159603905ae9e591d0889f376dd4d7d6ce02fb75ae0e2c82d47619b9642d9f",
+   "lines": 487,
+   "pinned_before_its_run": true
+  },
+  "N5": {
+   "role": "shared helpers of the v3.0c runs",
+   "sha256": "541e01ee8f789e4b71e01bed40e12d8994e1a823c2c6800dd61b0989d2a1b581",
+   "lines": 569,
+   "pinned_before_its_run": true
+  },
+  "A1": {
+   "role": "value matcher of the store audit",
+   "sha256": "f6ea59568e5364b3d2cd3b88a3f6ae4fba850d9a339245282176848f3a7f727d",
+   "lines": 1022,
+   "pinned_before_its_run": true
+  },
+  "A2": {
+   "role": "store audit rules",
+   "sha256": "a945fe515f4e488df49940e8a32c726b0ccacf72d6ccc62708b377ff865e3854",
+   "lines": 1449,
+   "pinned_before_its_run": true
+  },
+  "A3": {
+   "role": "store audit of the 104K volume (three-step rule, pipeline)",
+   "sha256": "a7fb122567d606ec68df3eb5cfc452e9f586d77d313c9b7c4d8f5890e60d0b21",
+   "lines": 1543,
+   "pinned_before_its_run": true
+  },
+  "S1": {
+   "role": "scorer of the system runs (paired statistics, verdict rules)",
+   "sha256": "0f655255d6c23a33d1f8c6e5a40ab27defd185dbfd5a295e2e05164a618ec450",
+   "lines": 1600,
+   "pinned_before_its_run": false,
+   "note": "recorded with its first full output, 2026-10-01 (its decision rules were recorded before the first run)"
+  },
+  "S2": {
+   "role": "scorer of the neutral re-read (verdict rule)",
+   "sha256": "45912d027d5f455d14f2b9118af33b885ae51d1985a1157fd534ad9d8d47146a",
+   "lines": 546,
+   "pinned_before_its_run": true
+  }
+ },
+ "units": [
+  {
+   "package": "systems_reference.common",
+   "name": "READER_MODEL",
+   "origin": "H3:READER_MODEL"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "READER_SYS",
+   "origin": "H3:READER_SYS"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "K",
+   "origin": "H3:K"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "sess_text",
+   "origin": "H3:sess_text"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "parse_turn",
+   "origin": "H3:parse_turn"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "norm_date",
+   "origin": "H3:norm_date"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "to_dt",
+   "origin": "H3:to_dt"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "_embed",
+   "origin": "H3:_embed"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "_cos",
+   "origin": "H3:_cos"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "_haiku_json",
+   "origin": "H3:_haiku_json"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "_q_date",
+   "origin": "H3:_q_date"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "_DenseBase",
+   "origin": "H3:_DenseBase"
+  },
+  {
+   "package": "systems_reference.common",
+   "name": "sess_text_undated",
+   "origin": "H2:sess_text",
+   "renames": {
+    "sess_text": "sess_text_undated"
+   }
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "NO_MEM",
+   "origin": "F1:NO_MEM"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "ORIG_MAXTOK",
+   "origin": "F1:ORIG_MAXTOK"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "NEU_MAXTOK",
+   "origin": "F1:NEU_MAXTOK"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "READER_TEMPERATURE",
+   "origin": "F1:READER_TEMPERATURE"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "READER_ATTEMPTS",
+   "origin": "F1:READER_ATTEMPTS"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "RETRY_SLEEP_S",
+   "origin": "F1:RETRY_SLEEP_S"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "sha256_text",
+   "origin": "F1:sha256_text"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "sorted_sessions",
+   "origin": "F1:sorted_sessions"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "memtext_of",
+   "origin": "F1:memtext_of"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "ORIG_PREFIX",
+   "origin": "N4:ORIG_PREFIX"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "ORIG_SEP",
+   "origin": "N4:ORIG_SEP"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "orig_user",
+   "origin": "N4:orig_user"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "PLAINCTX_SYSTEM",
+   "origin": "N1:PLAINCTX_SYSTEM"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "PLAINCTX_USER",
+   "origin": "N1:PLAINCTX_USER"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "READER_MAX_TOKENS",
+   "origin": "N1:READER_MAX_TOKENS"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "_SPLIT_AT",
+   "origin": "N2:_SPLIT_AT"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "_PREFIX_T",
+   "origin": "N2:_PREFIX_T"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "_SUFFIX_T",
+   "origin": "N2:_SUFFIX_T"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "build_user",
+   "origin": "N2:build_user"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "sha1_text",
+   "origin": "N5:sha1_text"
+  },
+  {
+   "package": "systems_reference.readers",
+   "name": "plain_request",
+   "origin": "N3:plain_request",
+   "subst": [
+    {
+     "origin": {
+      "source": "m[\"B84\"].build_user"
+     },
+     "package": "build_user"
+    },
+    {
+     "origin": {
+      "source": "m[\"B36\"].PLAINCTX_USER"
+     },
+     "package": "PLAINCTX_USER"
+    },
+    {
+     "origin": {
+      "source": "m[\"B36\"].PLAINCTX_SYSTEM"
+     },
+     "package": "PLAINCTX_SYSTEM"
+    },
+    {
+     "origin": {
+      "source": "V.sha1_text"
+     },
+     "package": "sha1_text"
+    }
+   ],
+   "drop_stmts": [
+    {
+     "source": "m = mods()"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.mem0",
+   "name": "Mem0System",
+   "origin": "H1:Mem0System",
+   "subst": [
+    {
+     "origin": {
+      "source": "ROOT"
+     },
+     "package": "Path.cwd()"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.timeline",
+   "name": "TimelineSystem",
+   "origin": "H1:TimelineSystem"
+  },
+  {
+   "package": "systems_reference.adapters.graphiti",
+   "name": "GraphitiKuzuSystem",
+   "origin": "H3:GraphitiKuzuSystem"
+  },
+  {
+   "package": "systems_reference.adapters.graphiti",
+   "name": "skip_install_statements",
+   "origin": "W1:patch_no_kuzu_install",
+   "renames": {
+    "patch_no_kuzu_install": "skip_install_statements"
+   }
+  },
+  {
+   "package": "systems_reference.adapters.engram",
+   "name": "EngramBTSystem",
+   "origin": "H3:EngramBTSystem"
+  },
+  {
+   "package": "systems_reference.adapters.engram",
+   "name": "NEG_RX",
+   "origin": "F4:NEG_RX"
+  },
+  {
+   "package": "systems_reference.adapters.engram",
+   "name": "iso",
+   "origin": "F4:iso"
+  },
+  {
+   "package": "systems_reference.adapters.engram",
+   "name": "fix_text",
+   "origin": "F4:fix_text"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "_LocalManager",
+   "origin": "H4:_LocalManager"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "LLM_NAME",
+   "origin": "H4:LLM_NAME"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "EMBED_NAME",
+   "origin": "H4:EMBED_NAME"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "TOP_K",
+   "origin": "H4:TOP_K"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "sess_text",
+   "origin": "H4:sess_text"
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2",
+   "name": "build_config",
+   "origin": "H4:build_config"
+  },
+  {
+   "package": "systems_reference.adapters.amem",
+   "name": "AmemSystem",
+   "origin": "H2:AmemSystem",
+   "subst": [
+    {
+     "origin": {
+      "locator": "amem_default",
+      "note": "an origin value that names a local folder"
+     },
+     "package": "os.environ[\"AMEM_REPO\"]"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.lgstore",
+   "name": "LgStoreSystem",
+   "origin": "H2:LgStoreSystem"
+  },
+  {
+   "package": "systems_reference.adapters.txtai",
+   "name": "TxtaiSystem",
+   "origin": "H2:TxtaiSystem"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "Bm25System",
+   "origin": "H2:Bm25System"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "TOK_RX",
+   "origin": "F5:TOK_RX"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "tok_alnum",
+   "origin": "F5:tok",
+   "renames": {
+    "tok": "tok_alnum"
+   }
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "ConvMemoryV3System",
+   "origin": "H3:ConvMemoryV3System"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "NOTE_RX",
+   "origin": "F6:NOTE_RX"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "EMPTY_NOTE",
+   "origin": "F6:EMPTY_NOTE"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "vget",
+   "origin": "F6:vget"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "split_note",
+   "origin": "F6:split_note"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "strip_note",
+   "origin": "F6:strip_note"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "MemoryBankStyle",
+   "origin": "H3:MemoryBankStyle"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "TODAY_RX",
+   "origin": "F7:TODAY_RX"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "today",
+   "origin": "F7:today"
+  },
+  {
+   "package": "systems_reference.adapters.atma_style",
+   "name": "_STATE_EXTRACT",
+   "origin": "H3:_STATE_EXTRACT"
+  },
+  {
+   "package": "systems_reference.adapters.atma_style",
+   "name": "ATMAStyle",
+   "origin": "H3:ATMAStyle"
+  },
+  {
+   "package": "systems_reference.adapters.atma_style",
+   "name": "whole_word",
+   "origin": "F8:whole_word"
+  },
+  {
+   "package": "systems_reference.adapters.atma_style",
+   "name": "slot_kw",
+   "origin": "F8:slot_kw"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "MAX_ROUNDS",
+   "origin": "H5:MAX_ROUNDS"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "MAX_GREP_HITS",
+   "origin": "H5:MAX_GREP_HITS"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "AGENT_SYS",
+   "origin": "H5:AGENT_SYS"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "TOOLS",
+   "origin": "H5:TOOLS"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "sess_text",
+   "origin": "H5:sess_text"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "FsTools",
+   "origin": "H5:FsTools"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "run_agent",
+   "origin": "H5:run_agent"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "materialize",
+   "origin": "H5:materialize",
+   "subst": [
+    {
+     "origin": {
+      "source": "CORPUS_ROOT"
+     },
+     "package": "corpus_root"
+    }
+   ],
+   "package_only_args": [
+    "corpus_root"
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "LETTA_FINAL_NOTE",
+   "origin": "F1:LETTA_FINAL_NOTE"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "LETTA_MAX_TOKENS",
+   "origin": "F1:LETTA_MAX_TOKENS"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "UNFINISHED_RULE",
+   "origin": "F1:UNFINISHED_RULE"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "UNF",
+   "origin": "F9:UNF",
+   "subst": [
+    {
+     "origin": {
+      "source": "C.UNFINISHED_RULE"
+     },
+     "package": "UNFINISHED_RULE"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "final_note",
+   "origin": "F9:final_note",
+   "subst": [
+    {
+     "origin": {
+      "source": "C.LETTA_FINAL_NOTE"
+     },
+     "package": "LETTA_FINAL_NOTE"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "unfinished",
+   "origin": "F9:unfinished"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "full_input",
+   "origin": "F9:full_input",
+   "subst": [
+    {
+     "origin": {
+      "source": "W._content_text"
+     },
+     "package": "content_text"
+    }
+   ],
+   "origin_only_args": [
+    "W"
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "content_text",
+   "origin": "W1:_content_text",
+   "renames": {
+    "_content_text": "content_text"
+   }
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "_FOLD",
+   "origin": "A1:_FOLD",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "_ORD",
+   "origin": "A1:_ORD",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "_ART",
+   "origin": "A1:_ART",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "norm",
+   "origin": "A1:norm",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "ALIAS",
+   "origin": "A1:ALIAS",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "ALIAS_NOT_IN_ANCHOR",
+   "origin": "A1:ALIAS_NOT_IN_ANCHOR",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "auto_alias",
+   "origin": "A1:auto_alias",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "Chain",
+   "origin": "A1:Chain",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "qspec",
+   "origin": "A1:qspec",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "pos_label",
+   "origin": "A1:pos_label",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.match",
+   "name": "arrival",
+   "origin": "A1:arrival",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "SYSTEMS",
+   "origin": "A2:SYSTEMS",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "MODE",
+   "origin": "A2:MODE",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "SESSION_ITEM_SYSTEMS",
+   "origin": "A2:SESSION_ITEM_SYSTEMS",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "GROUPS",
+   "origin": "A2:GROUPS",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "F_MAP",
+   "origin": "A2:F_MAP",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "CAT_W",
+   "origin": "A2:CAT_W",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "CATS",
+   "origin": "A2:CATS",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "GENERIC",
+   "origin": "A2:GENERIC",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "YEAR_TOK",
+   "origin": "A2:YEAR_TOK",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "SESS_ITEM_RX",
+   "origin": "A2:SESS_ITEM_RX",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "GEN_ITEM_RX",
+   "origin": "A2:GEN_ITEM_RX",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "INGEST_YEARS",
+   "origin": "A2:INGEST_YEARS",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "pct",
+   "origin": "A2:pct",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "sess_text",
+   "origin": "A2:sess_text",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "split_items",
+   "origin": "A2:split_items",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "Matcher",
+   "origin": "A2:Matcher",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "rebuild_timeline",
+   "origin": "A2:rebuild_timeline",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "audit_values",
+   "origin": "A2:audit_values",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "categorize",
+   "origin": "A2:categorize",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "audit_question",
+   "origin": "A2:audit_question",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "summarize",
+   "origin": "A2:summarize",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "total_row",
+   "origin": "A2:total_row",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "LABEL",
+   "origin": "A2:LABEL",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "GROUP_LABEL",
+   "origin": "A2:GROUP_LABEL",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "_MATCHER_MODULE",
+   "origin": "A2:_B83",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ]
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "matcher_module",
+   "origin": "A2:B83",
+   "renames": {
+    "B83": "matcher_module",
+    "_B83": "_MATCHER_MODULE"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "stmt_subst": [
+    {
+     "origin": {
+      "note": "not printed"
+     },
+     "package": "from . import match as m"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "rebuild_verbatim",
+   "origin": "A2:rebuild_verbatim",
+   "subst": [
+    {
+     "origin": {
+      "note": "not printed"
+     },
+     "package": "\"rebuilt from the session texts of the corpus\""
+    }
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "CAT_W",
+   "origin": "A3:CAT_W",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "NT_SYSTEMS",
+   "origin": "A3:NT_SYSTEMS",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "DISK4",
+   "origin": "A3:DISK4",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "TIMELINE",
+   "origin": "A3:TIMELINE",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "REBUILT6",
+   "origin": "A3:REBUILT6",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "UNREAD2",
+   "origin": "A3:UNREAD2",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "STEP_GROUPS",
+   "origin": "A3:STEP_GROUPS",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "STEPS",
+   "origin": "A3:STEPS",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "sha256_text",
+   "origin": "A3:sha256_text",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "step_wide",
+   "origin": "A3:step_wide",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "step_narrow",
+   "origin": "A3:step_narrow",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "tally",
+   "origin": "A3:tally",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "three_step",
+   "origin": "A3:three_step",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "join_rows",
+   "origin": "A3:join_rows",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "run_pipeline",
+   "origin": "A3:run_pipeline",
+   "renames": {
+    "B83": "matcher_module"
+   },
+   "renames_with_origin_name_not_printed": [
+    "earlier",
+    "mm"
+   ],
+   "subst": [
+    {
+     "origin": {
+      "source": "OA.B83"
+     },
+     "package": "OA.matcher_module"
+    }
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "MAIN_VARIANT",
+   "origin": "F10:MAIN_VARIANT",
+   "subst": [
+    {
+     "origin": {
+      "source": "\"nt\""
+     },
+     "package": "\"uncut\""
+    },
+    {
+     "origin": {
+      "note": "not printed"
+     },
+     "package": "\"as_configured\""
+    },
+    {
+     "origin": {
+      "source": "C.NT3"
+     },
+     "package": "(\"bm25\", \"memorybank_style\", \"convmemory_v3\")"
+    },
+    {
+     "origin": {
+      "source": "C.SYSTEMS"
+     },
+     "package": "(\"mem0\", \"engram_bt\", \"atma_style\", \"bm25\", \"memorybank_style\", \"convmemory_v3\", \"letta_fs\")"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "N_NOISE",
+   "origin": "S1:N_NOISE"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "ALPHA",
+   "origin": "S1:ALPHA"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "BOOT_B",
+   "origin": "S1:BOOT_B"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "BOOT_SEED",
+   "origin": "S1:BOOT_SEED"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "pct",
+   "origin": "S1:pct"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "wilson",
+   "origin": "S1:wilson"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "mcnemar_exact",
+   "origin": "S1:mcnemar_exact"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "holm",
+   "origin": "S1:holm"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "seed_of",
+   "origin": "S1:seed_of"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "cluster_boot_ci",
+   "origin": "S1:cluster_boot_ci"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "paired",
+   "origin": "S1:paired"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "inside_band",
+   "origin": "S1:inside_band"
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "cluster_boot_ci_at_seed",
+   "origin": "S1:cluster_boot_ci",
+   "renames": {
+    "cluster_boot_ci": "cluster_boot_ci_at_seed",
+    "key": "seed"
+   },
+   "subst": [
+    {
+     "origin": {
+      "source": "seed_of(key)"
+     },
+     "package": "seed"
+    },
+    {
+     "origin": {
+      "source": "str"
+     },
+     "package": "int"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "V_QVF",
+   "origin": "S1:V_QVF",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "H2_YES",
+   "origin": "S1:H2_YES",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "verdict_h1",
+   "origin": "S1:verdict_h1",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "verdict_h2",
+   "origin": "S1:verdict_h2",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "verdict_all",
+   "origin": "S1:verdict_all",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "V1_YES",
+   "origin": "S2:V1_YES",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "V1_REVERSED",
+   "origin": "S2:V1_REVERSED",
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.stats",
+   "name": "verdict_neu1",
+   "origin": "S2:verdict_neu1",
+   "subst": [
+    {
+     "origin": {
+      "source": "S2.inside_band"
+     },
+     "package": "inside_band"
+    }
+   ],
+   "label_map": true
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "letta_sess_text",
+   "origin": "H5:sess_text",
+   "renames": {
+    "sess_text": "letta_sess_text"
+   }
+  }
+ ],
+ "patches": [
+  {
+   "package": "systems_reference.adapters.mem0",
+   "name": "Mem0System.search_top_k",
+   "kind": "rerun_fix",
+   "target": "H1:Mem0System.search",
+   "literals_from": [
+    "F3"
+   ],
+   "substitutions": [
+    {
+     "old": "r = self.m.search(query, filters={\"user_id\": uid}, limit=10)",
+     "new": "r = self.m.search(query, filters={\"user_id\": uid}, top_k=10)"
+    }
+   ],
+   "renames": {
+    "search": "search_top_k"
+   },
+   "origin_source_sha256": "5f49ad11d456d1210e5b6797a6e42a5c9561dc1102aa8961a113861892e5a912",
+   "patched_source_sha256": "a6c226cd72644755126dde56e5bde0604bb9965ffc5cef7c022f380748addf31",
+   "recorded_patched_source_sha256": "a6c226cd72644755126dde56e5bde0604bb9965ffc5cef7c022f380748addf31"
+  },
+  {
+   "package": "systems_reference.adapters.engram",
+   "name": "EngramBTSystem.search_iso_dates",
+   "kind": "rerun_fix",
+   "target": "H3:EngramBTSystem.search",
+   "literals_from": [
+    "F4"
+   ],
+   "substitutions": [
+    {
+     "old": "return datetime.fromtimestamp(float(x), tz=timezone.utc).date().isoformat()",
+     "new": "return _adfix_iso(x)"
+    }
+   ],
+   "renames": {
+    "search": "search_iso_dates",
+    "_adfix_iso": "iso"
+   },
+   "origin_source_sha256": "21032658646973f234221b7630b9ee228aa035d5e5878122d02554a857df7eb0",
+   "patched_source_sha256": "c2a4aa9bfc867009e4e6e3e38505993e7c2b4d50e5038d556243d310020e1038",
+   "recorded_patched_source_sha256": "c2a4aa9bfc867009e4e6e3e38505993e7c2b4d50e5038d556243d310020e1038",
+   "called_in_the_rerun": false,
+   "note": "built before the rerun and checked equal to fix_text on five synthetic facts (adapter equivalence, recorded with the patch hash); the rerun made the Engram items with fix_text over the first-run reader inputs, without calling this method (docs/SYSTEMS_REFERENCE.md, sections 3.2 and 7)"
+  },
+  {
+   "package": "systems_reference.adapters.atma_style",
+   "name": "ATMAStyle.search_whole_word",
+   "kind": "rerun_fix",
+   "target": "H3:ATMAStyle.search",
+   "literals_from": [
+    "F8"
+   ],
+   "substitutions": [
+    {
+     "old": "kw = 1.0 if r[\"slot\"] in ql or any(w in ql for w in r[\"slot\"].split(\"_\")) else 0.0",
+     "new": "kw = 1.0 if _adfix_slot_kw(r[\"slot\"], ql) else 0.0"
+    }
+   ],
+   "renames": {
+    "search": "search_whole_word",
+    "_adfix_slot_kw": "slot_kw"
+   },
+   "origin_source_sha256": "6f59ebd474f22efb8c14284f48b609ab5cdcb5faf9f63ae76b341e06c5fe8c8c",
+   "patched_source_sha256": "2d6b484efbb90f4954472e1de6e0163eb61e8c81553d5903a05eb9ac26c2a87d",
+   "recorded_patched_source_sha256": "2d6b484efbb90f4954472e1de6e0163eb61e8c81553d5903a05eb9ac26c2a87d"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "Bm25System.ingest_alnum",
+   "kind": "rerun_fix",
+   "target": "H2:Bm25System.ingest",
+   "literals_from": [
+    "F5"
+   ],
+   "substitutions": [
+    {
+     "old": "toks = [d.lower().split() for d in docs]",
+     "new": "toks = [_adfix_tok(d) for d in docs]"
+    }
+   ],
+   "renames": {
+    "ingest": "ingest_alnum",
+    "_adfix_tok": "tok_alnum"
+   },
+   "origin_source_sha256": "035d13ea631f2d1ca6770509984c5cf057c1684fdb122f652c0b8a9d5a274789",
+   "patched_source_sha256": "9b2047650dc7283520029bd1450ff8e9a70ef2ffb9d613b8cd8a181202f7d462",
+   "recorded_patched_source_sha256": "9b2047650dc7283520029bd1450ff8e9a70ef2ffb9d613b8cd8a181202f7d462"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "Bm25System.search_alnum",
+   "kind": "rerun_fix",
+   "target": "H2:Bm25System.search",
+   "literals_from": [
+    "F5"
+   ],
+   "substitutions": [
+    {
+     "old": "scores = bm.get_scores(query.lower().split())",
+     "new": "scores = bm.get_scores(_adfix_tok(query))"
+    }
+   ],
+   "renames": {
+    "search": "search_alnum",
+    "_adfix_tok": "tok_alnum"
+   },
+   "origin_source_sha256": "998ae439cdcbde868610b6bacc2f85523176d833a4df8254e2649b9346c7c0e6",
+   "patched_source_sha256": "23378ae39b20172aa62bde972ef376150272b15f32170824d29f298f568e0780",
+   "recorded_patched_source_sha256": "23378ae39b20172aa62bde972ef376150272b15f32170824d29f298f568e0780"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "Bm25System.search_alnum_uncut",
+   "kind": "rerun_fix",
+   "target": "H2:Bm25System.search",
+   "literals_from": [
+    "F5",
+    "U1"
+   ],
+   "substitutions": [
+    {
+     "old": "scores = bm.get_scores(query.lower().split())",
+     "new": "scores = bm.get_scores(_adfix_tok(query))"
+    },
+    {
+     "old": "return [f\"- {docs[i][:400]}\" for i in idx]",
+     "new": "return [f\"- {docs[i]}\" for i in idx]"
+    }
+   ],
+   "renames": {
+    "search": "search_alnum_uncut",
+    "_adfix_tok": "tok_alnum"
+   },
+   "origin_source_sha256": "998ae439cdcbde868610b6bacc2f85523176d833a4df8254e2649b9346c7c0e6",
+   "patched_source_sha256": "56958bcd4de6ca2ff1396569ebfb2c0f71875e7945dbbb194405295e33ccfea0",
+   "recorded_patched_source_sha256": "56958bcd4de6ca2ff1396569ebfb2c0f71875e7945dbbb194405295e33ccfea0"
+  },
+  {
+   "package": "systems_reference.adapters.bm25",
+   "name": "Bm25System.search_uncut",
+   "kind": "uncut",
+   "target": "H2:Bm25System.search",
+   "literals_from": [
+    "U1"
+   ],
+   "substitutions": [
+    {
+     "old": "return [f\"- {docs[i][:400]}\" for i in idx]",
+     "new": "return [f\"- {docs[i]}\" for i in idx]"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "998ae439cdcbde868610b6bacc2f85523176d833a4df8254e2649b9346c7c0e6",
+   "patched_source_sha256": "f106911c2079d4e574e603b48c0006211801e03407797636b15141482e5e7423",
+   "recorded_patched_source_sha256": "f106911c2079d4e574e603b48c0006211801e03407797636b15141482e5e7423",
+   "recorded_by_rerun": "the rerun re-recorded this first-run method as a control, with the sha256 of its patched source"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "MemoryBankStyle.search_today",
+   "kind": "rerun_fix",
+   "target": "H3:MemoryBankStyle.search",
+   "literals_from": [
+    "F7"
+   ],
+   "substitutions": [
+    {
+     "old": "qd = _q_date(query) or to_dt(st[\"sessions\"][-1].get(\"date\"))",
+     "new": "qd = _adfix_today(query) or to_dt(st[\"sessions\"][-1].get(\"date\"))"
+    }
+   ],
+   "renames": {
+    "search": "search_today",
+    "_adfix_today": "today"
+   },
+   "origin_source_sha256": "c6b1886fc80edbc3b5b240c425ec21d010e44ad43f7b23ff5db0ba3a39336b58",
+   "patched_source_sha256": "0eb4d78f69bad4f3721b135ceb8b159eaccec83a64b0fc20a9939626e75c2971",
+   "recorded_patched_source_sha256": "0eb4d78f69bad4f3721b135ceb8b159eaccec83a64b0fc20a9939626e75c2971"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "MemoryBankStyle.search_today_uncut",
+   "kind": "rerun_fix",
+   "target": "H3:MemoryBankStyle.search",
+   "literals_from": [
+    "F7",
+    "U2"
+   ],
+   "substitutions": [
+    {
+     "old": "qd = _q_date(query) or to_dt(st[\"sessions\"][-1].get(\"date\"))",
+     "new": "qd = _adfix_today(query) or to_dt(st[\"sessions\"][-1].get(\"date\"))"
+    },
+    {
+     "old": "return [f\"- {st['paras'][i][:400]}\" for _, i in scored[:K]]",
+     "new": "return [f\"- {st['paras'][i]}\" for _, i in scored[:K]]"
+    }
+   ],
+   "renames": {
+    "search": "search_today_uncut",
+    "_adfix_today": "today"
+   },
+   "origin_source_sha256": "c6b1886fc80edbc3b5b240c425ec21d010e44ad43f7b23ff5db0ba3a39336b58",
+   "patched_source_sha256": "628ba256c6a9bc0a8a44f99da276ed760bb61f1ba47806bc33925c2c0fb2b8de",
+   "recorded_patched_source_sha256": "628ba256c6a9bc0a8a44f99da276ed760bb61f1ba47806bc33925c2c0fb2b8de"
+  },
+  {
+   "package": "systems_reference.adapters.memorybank_style",
+   "name": "MemoryBankStyle.search_uncut",
+   "kind": "uncut",
+   "target": "H3:MemoryBankStyle.search",
+   "literals_from": [
+    "U2"
+   ],
+   "substitutions": [
+    {
+     "old": "return [f\"- {st['paras'][i][:400]}\" for _, i in scored[:K]]",
+     "new": "return [f\"- {st['paras'][i]}\" for _, i in scored[:K]]"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "c6b1886fc80edbc3b5b240c425ec21d010e44ad43f7b23ff5db0ba3a39336b58",
+   "patched_source_sha256": "057e90b4b2a32d92bc539ea814ef45630b20fb634c1d731fd9a5c7226ab6977e",
+   "recorded_patched_source_sha256": null
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "ConvMemoryV3System.search_valid_notes",
+   "kind": "rerun_fix",
+   "target": "H3:ConvMemoryV3System.search",
+   "literals_from": [
+    "F6"
+   ],
+   "substitutions": [
+    {
+     "old": "st = getattr(v, \"status\", \"\"); cn = getattr(v, \"context_note\", \"\")",
+     "new": "st = _adfix_vget(v, \"status\"); cn = _adfix_vget(v, \"context_note\")"
+    }
+   ],
+   "renames": {
+    "search": "search_valid_notes",
+    "_adfix_vget": "vget"
+   },
+   "origin_source_sha256": "d0ee07cc26642aa72a95a348e41c20dc3fca6620eaf2f3c58f5c4d57a734705a",
+   "patched_source_sha256": "eb0f5133de118f2e3a6a2b1d2d1c44ed973e40241a77b7f6248b6c7b6cda6583",
+   "recorded_patched_source_sha256": "eb0f5133de118f2e3a6a2b1d2d1c44ed973e40241a77b7f6248b6c7b6cda6583"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "ConvMemoryV3System.search_valid_notes_uncut",
+   "kind": "rerun_fix",
+   "target": "H3:ConvMemoryV3System.search",
+   "literals_from": [
+    "F6",
+    "U2"
+   ],
+   "substitutions": [
+    {
+     "old": "st = getattr(v, \"status\", \"\"); cn = getattr(v, \"context_note\", \"\")",
+     "new": "st = _adfix_vget(v, \"status\"); cn = _adfix_vget(v, \"context_note\")"
+    },
+    {
+     "old": "txt = str(getattr(r, \"text\", \"\") or \"\")[:400]",
+     "new": "txt = str(getattr(r, \"text\", \"\") or \"\")"
+    }
+   ],
+   "renames": {
+    "search": "search_valid_notes_uncut",
+    "_adfix_vget": "vget"
+   },
+   "origin_source_sha256": "d0ee07cc26642aa72a95a348e41c20dc3fca6620eaf2f3c58f5c4d57a734705a",
+   "patched_source_sha256": "2f7c4c227a2e5e80068c07069ec2733e4c428a8b286496105383e952eddb412d",
+   "recorded_patched_source_sha256": "2f7c4c227a2e5e80068c07069ec2733e4c428a8b286496105383e952eddb412d"
+  },
+  {
+   "package": "systems_reference.adapters.convmemory_v3",
+   "name": "ConvMemoryV3System.search_uncut",
+   "kind": "uncut",
+   "target": "H3:ConvMemoryV3System.search",
+   "literals_from": [
+    "U2"
+   ],
+   "substitutions": [
+    {
+     "old": "txt = str(getattr(r, \"text\", \"\") or \"\")[:400]",
+     "new": "txt = str(getattr(r, \"text\", \"\") or \"\")"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "d0ee07cc26642aa72a95a348e41c20dc3fca6620eaf2f3c58f5c4d57a734705a",
+   "patched_source_sha256": "4d4a403de49a19059e27b2512e879eba046bc5fd714f1174e2df1fa9ec22e40a",
+   "recorded_patched_source_sha256": "4d4a403de49a19059e27b2512e879eba046bc5fd714f1174e2df1fa9ec22e40a",
+   "recorded_by_rerun": "the rerun re-recorded this first-run method as a control, with the sha256 of its patched source"
+  },
+  {
+   "package": "systems_reference.adapters.letta_fs",
+   "name": "run_agent_final_note",
+   "kind": "rerun_fix",
+   "target": "H5:run_agent",
+   "literals_from": [
+    "F9"
+   ],
+   "substitutions": [
+    {
+     "old": "kw = dict(model=READER_MODEL, max_tokens=700, temperature=0.0,",
+     "new": "kw = dict(model=READER_MODEL, max_tokens=_adfix_letta_max_tokens, temperature=0.0,"
+    },
+    {
+     "old": "        if not last:\n            kw[\"tools\"] = TOOLS\n",
+     "new": "        if not last:\n            kw[\"tools\"] = TOOLS\n        else:\n            _adfix_final_note(msgs)\n"
+    }
+   ],
+   "renames": {
+    "run_agent": "run_agent_final_note",
+    "_adfix_letta_max_tokens": "LETTA_MAX_TOKENS",
+    "_adfix_final_note": "final_note"
+   },
+   "origin_source_sha256": "b5e8ecd85d5937b956288d68c248db8ff1781c1c096f37bdf2a606f7d299b272",
+   "patched_source_sha256": "7af25593ed366d33bd2e7c1250bab815a8410d8e3512b3cc959eb9a6a6004cdf",
+   "recorded_patched_source_sha256": "7af25593ed366d33bd2e7c1250bab815a8410d8e3512b3cc959eb9a6a6004cdf"
+  },
+  {
+   "package": "systems_reference.adapters.amem",
+   "name": "AmemSystem.search_uncut",
+   "kind": "uncut",
+   "target": "H2:AmemSystem.search",
+   "literals_from": [
+    "U1"
+   ],
+   "substitutions": [
+    {
+     "old": "out.append(f\"- {str(txt)[:400]}\")",
+     "new": "out.append(f\"- {str(txt)}\")"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "c11cc1d4443424dd42406f6d94e583d269b650aa86275bba8d78dd12b1f48ef6",
+   "patched_source_sha256": "dcaf9f2bd5c0cfdeb9b8c20295b89d35166e307439805c90cd556bbd9ce0d90c",
+   "recorded_patched_source_sha256": null
+  },
+  {
+   "package": "systems_reference.adapters.lgstore",
+   "name": "LgStoreSystem.search_uncut",
+   "kind": "uncut",
+   "target": "H2:LgStoreSystem.search",
+   "literals_from": [
+    "U1"
+   ],
+   "substitutions": [
+    {
+     "old": "return [f\"- {h.value['text'][:400]}\" for h in hits]",
+     "new": "return [f\"- {h.value['text']}\" for h in hits]"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "25844916e30138aadc732742ba548d31fe6805263844c32a42dd94bd617b1ab2",
+   "patched_source_sha256": "fc0572c083fab5e74fe589e6b4673b20c686ea94b10d30808fc8ecaf6a9b2cb5",
+   "recorded_patched_source_sha256": null
+  },
+  {
+   "package": "systems_reference.adapters.txtai",
+   "name": "TxtaiSystem.search_uncut",
+   "kind": "uncut",
+   "target": "H2:TxtaiSystem.search",
+   "literals_from": [
+    "U1"
+   ],
+   "substitutions": [
+    {
+     "old": "return [f\"- {r['text'][:400]}\" for r in emb.search(query, limit=10)]",
+     "new": "return [f\"- {r['text']}\" for r in emb.search(query, limit=10)]"
+    }
+   ],
+   "renames": {
+    "search": "search_uncut"
+   },
+   "origin_source_sha256": "df4f384e3cf07b2af01345b485dd59c9b28c06fc4105809de441604c39161f18",
+   "patched_source_sha256": "7fc04c1ce1aa423551a6c1b70680620ffe1bafa7bb3c76c8ccef730bbf161782",
+   "recorded_patched_source_sha256": null
+  }
+ ],
+ "fragments": [
+  {
+   "package": "systems_reference.readers.memories_text",
+   "origin": "H1:main",
+   "subst": [],
+   "package_only_statements": [
+    "return memtext"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "memtext = '\\n'.join(mems) if mems else '(no memories retrieved)'",
+    "last": "memtext = '\\n'.join(mems) if mems else '(no memories retrieved)'"
+   },
+   "omitted": []
+  },
+  {
+   "package": "systems_reference.readers.read_chat",
+   "origin": "H1:main",
+   "subst": [],
+   "package_only_statements": [
+    "return ans, ti, to"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "ans, ti, to = ('', 0, 0)",
+    "last": "for attempt in range(3):"
+   },
+   "omitted": []
+  },
+  {
+   "package": "systems_reference.readers.read_rerun",
+   "origin": "F2:cmd_read",
+   "subst": [
+    {
+     "origin": "N.orig_user",
+     "package": "orig_user"
+    },
+    {
+     "origin": "R2.READER_MODEL",
+     "package": "READER_MODEL"
+    },
+    {
+     "origin": "C.ORIG_MAXTOK",
+     "package": "ORIG_MAXTOK"
+    },
+    {
+     "origin": "R2.READER_SYS",
+     "package": "READER_SYS"
+    },
+    {
+     "origin": "C.sha256_text",
+     "package": "sha256_text"
+    }
+   ],
+   "package_only_statements": [
+    "input_sha = sha256_text(READER_SYS + '\\x00' + user)",
+    "return r, input_sha"
+   ],
+   "package_expressions_found_in_origin": [
+    "sha256_text(READER_SYS + '\\x00' + user)"
+   ],
+   "origin_range": {
+    "first": "user = orig_user(memtext, q['question'])",
+    "last": "r = client.messages.create(model=READER_MODEL, max_tokens=ORIG_MAXTOK, temperature=0.0, system=READER_SYS, messages=[{'role': 'user', 'content': user}])"
+   },
+   "omitted": []
+  },
+  {
+   "package": "systems_reference.readers.neutral_request",
+   "origin": "N2:call_reader_cached",
+   "subst": [],
+   "package_only_statements": [
+    "return kw"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "kw = dict(model=model, max_tokens=max_tokens, system=system, messages=[{'role': 'user', 'content': [{'type': 'text', 'text': prefix, 'cache_control': {'type': 'ephemeral'}}, {'type': 'text', 'text': suffix}]}])",
+    "last": "if model.startswith('claude-haiku'):"
+   },
+   "omitted": []
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2.install_import_shims",
+   "origin": "H4:<module>",
+   "subst": [],
+   "package_only_statements": [
+    "global _vllm_stub, _mp_manager_orig, _openie_mod, HippoRAG, BaseConfig",
+    "return HippoRAG, BaseConfig"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "_vllm_stub = types.ModuleType('vllm')",
+    "last": "_openie_mod.ThreadPoolExecutor = functools.partial(ThreadPoolExecutor, max_workers=4)"
+   },
+   "omitted": [
+    {
+     "statement": "import multiprocessing as _mp",
+     "why": "a module-level import of adapters.hipporag2"
+    },
+    {
+     "statement": "class _LocalManager:",
+     "why": "shipped as its own unit, adapters.hipporag2._LocalManager"
+    },
+    {
+     "statement": "import anthropic",
+     "why": "the reader's SDK; the reader request is in readers"
+    },
+    {
+     "statement": "from qvf.judge import ClaudeJudge",
+     "why": "the judge; the package does not import it (the verdicts are in the rows)"
+    },
+    {
+     "statement": "from H1 import READER_MODEL, READER_SYS, VOLS, sample_stores",
+     "why": "the reader constants (in common) and the volume list and question sampler of the harness (orchestration)"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2.build_store",
+   "origin": "H4:main",
+   "subst": [],
+   "package_only_statements": [
+    "return hr"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "docs = [sess_text(s) for s in sessions]",
+    "last": "hr.index(docs)"
+   },
+   "omitted": [
+    {
+     "statement": "c = Counter()",
+     "why": "usage counting only (Counter, instrument; not shipped)"
+    },
+    {
+     "statement": "save_dir = store_root / uid",
+     "why": "the save folder is a parameter of build_store"
+    },
+    {
+     "statement": "reuse = a.reuse_store and save_dir.exists()",
+     "why": "--reuse-store: the runs of this release did not pass it (no store was reused); every store was built from scratch"
+    },
+    {
+     "statement": "if reuse:",
+     "why": "--reuse-store (see above)"
+    },
+    {
+     "statement": "t0 = time.time()",
+     "why": "timing"
+    },
+    {
+     "statement": "instrument(hr, c)",
+     "why": "usage counting only (Counter, instrument; not shipped)"
+    },
+    {
+     "statement": "if a.rerank_llm:",
+     "why": "--rerank-llm: the runs of this release did not pass it (the rerank model stayed the OpenIE model)"
+    },
+    {
+     "statement": "if not reuse:",
+     "why": "its test is true without --reuse-store, as in the runs of this release; the statement it guards, hr.index(docs), is kept"
+    }
+   ]
+  },
+  {
+   "package": "systems_reference.adapters.hipporag2.retrieve_items",
+   "origin": "H4:main",
+   "subst": [
+    {
+     "origin": "a.no_truncate",
+     "package": "no_truncate"
+    }
+   ],
+   "package_only_statements": [
+    "return mems"
+   ],
+   "package_expressions_found_in_origin": [],
+   "origin_range": {
+    "first": "try:",
+    "last": "mems = [f'- {(p if no_truncate else p[:400])}' for p in passages]"
+   },
+   "omitted": [
+    {
+     "statement": "retrieve_s = time.time() - tr",
+     "why": "timing"
+    }
+   ]
+  }
+ ],
+ "bindings": {
+  "rule": "every name that a unit, a patched method or a fragment reads from its module (a free global name; annotations excluded) is bound, in the package and in the origin module, to the same origin definition: a unit stands for its origin, an import for the module or member it names, and a name injected by an in-process patch for the value its fix module injected; names that only a listed substitution brings in or takes out are checked through the substitution (the same definition, the value of a constant, or a listed difference)",
+  "rebindings": [
+   {
+    "name": "READER_MODEL",
+    "package": "H3:READER_MODEL",
+    "origin": "H1:READER_MODEL",
+    "in": [
+     "systems_reference.adapters.timeline.TimelineSystem",
+     "systems_reference.adapters.letta_fs.run_agent",
+     "systems_reference.adapters.letta_fs.run_agent_final_note",
+     "systems_reference.readers.read_chat",
+     "systems_reference.readers.read_rerun"
+    ],
+    "same_value": true,
+    "why": "the package keeps one copy of the reader model, in common (from H3); the harnesses of the timeline and of the file agent and the rerun runner read the copy of H1"
+   },
+   {
+    "name": "READER_SYS",
+    "package": "H3:READER_SYS",
+    "origin": "H1:READER_SYS",
+    "in": [
+     "systems_reference.readers.read_chat",
+     "systems_reference.readers.read_rerun"
+    ],
+    "same_value": true,
+    "why": "the package keeps one copy of the chat system prompt, in common (from H3)"
+   },
+   {
+    "name": "V_UND",
+    "package": "S2:V_UND",
+    "origin": "S1:V_UND",
+    "in": [
+     "systems_reference.stats.verdict_h1",
+     "systems_reference.stats.verdict_h2",
+     "systems_reference.stats.verdict_all"
+    ],
+    "same_value": true,
+    "why": "both scorers define the verdict word; in stats the later definition (from S2) is the one bound at run time"
+   },
+   {
+    "name": "ALPHA",
+    "package": "S1:ALPHA",
+    "origin": "S2:ALPHA",
+    "in": [
+     "systems_reference.stats.verdict_neu1"
+    ],
+    "same_value": true,
+    "why": "both scorers define the constant (S2 asserts that it equals the constant of S1); stats keeps the one of S1"
+   },
+   {
+    "name": "N_NOISE",
+    "package": "S1:N_NOISE",
+    "origin": "S2:N_NOISE",
+    "in": [
+     "systems_reference.stats.verdict_neu1"
+    ],
+    "same_value": true,
+    "why": "both scorers define the constant (S2 asserts that it equals the constant of S1); stats keeps the one of S1"
+   }
+  ],
+  "stand_ins": {
+   "systems_reference.common.anthropic": {
+    "stands_for": "anthropic",
+    "statement": "anthropic = _LazyModule(\"anthropic\")",
+    "why": "imports the module anthropic on first attribute access; the harnesses imported it at module level"
+   }
+  },
+  "module_counterparts": {
+   "systems_reference.audit.store_audit": "A2"
+  },
+  "origin_arguments": {
+   "systems_reference.adapters.letta_fs.full_input": {
+    "W": "W1"
+   }
+  }
+ },
+ "label_map": [
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " (reversed: neutral prompt lower; the pre-specified rule has no class for this)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " (reversed: uncut lower; the pre-specified rule has no class for this)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " -> "
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " histories, read failures "
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " merged row"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " questions of the history do not share one memtext_full ("
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " unit row"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": " variants)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": ")"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": ": missing"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": ": stores read ("
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": ": the chain repeats a value; per-value accounting does not apply"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": ": unit row and merged row differ in the answer (left out of the split)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "A-TMA-style"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "Engram (bitemporal)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "Engram, A-TMA-style (store unreadable)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "F1/F3 value not in the reader input"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "F2 value in, year not"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "F4 both in, still wrong"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "MemoryBank-style"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "[audit] "
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "[audit] store files changed while they were read: "
+  },
+  {
+   "origin": {
+    "source": "[store_audit_l4] "
+   },
+   "english": "[store_audit] "
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "all 13 systems"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "all values"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "all values arrived (strict layer)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "all values arrived under the lenient layer (other spelling)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "arrived"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "confirmed"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "confirmed lost at retrieval (lower bound: every missing value occurs in the reader input of another question of the history)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "correct"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earlier"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earlier_f"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earlier_labelled_but_not_wrong_here"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earlier_labels_compare"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earlier_n_wrong"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earliest + latest"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "earliest value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "latest value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "latest value only"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "lost_at_reading"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "lost_at_retrieval"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "lost_at_writing"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "memtext_full of the history"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "middle value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "needs a middle value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "needs the earliest value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "no measurable effect"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "not arrived"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "not decidable"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "not_decidable_no_reader_input"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "not_separable"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "of which: 11 with a readable store"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "of which: 2 with an unreadable store (Engram, A-TMA-style)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "of which: 3 with an LLM-rewritten store (Mem0, Graphiti, timeline)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "of which: 8 with a raw-text store (HippoRAG 2, A-MEM, Letta-FS, BM25, lgstore, txtai, MemoryBank-style, ConvMemory v3)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "only value"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "outside the chain"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "persisted and readable, 4 systems (Mem0, Graphiti, HippoRAG 2, Letta-FS)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "reading"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "rebuilt from raw text, 6 systems (A-MEM, BM25, lgstore, txtai, MemoryBank-style, ConvMemory v3)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "reference design higher"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "refuted"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "retrieval"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "session with the value not in the top 10"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "session with the value retrieved"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "session with the value retrieved, value cut after character 400"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "store items are None"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "store unreadable"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "system higher"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "the "
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "the chat prompt lowered it"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "the cut lowered it: confirmed"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "the store has the correct year, the reader input does not"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "the store lacks the correct year too"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "tie"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "timeline (TReMu-style)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "timeline (store = reader input)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "total"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "two_way_rule_agrees"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "two_way_rule_category"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "undecidable (memtext truncated)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "undecidable (store unreadable)"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "value after the reference time"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "value_not_in_reader_input_store_unreadable"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "values and years arrived"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "values arrived, years not"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "writing"
+  },
+  {
+   "origin": {
+    "note": "not printed"
+   },
+   "english": "year_did_not_arrive"
+  }
+ ],
+ "new_code": {
+  "systems_reference.common._LazyModule": "stand-in for the module-level 'import anthropic' of the harnesses, so that importing the package needs no SDK",
+  "systems_reference.common.anthropic": "the lazily imported anthropic module (same attribute access as the harnesses)",
+  "systems_reference.readers.rerun_input_sha": "composes orig_user and sha256_text exactly as the rerun runner computed input_sha",
+  "systems_reference.readers.neutral_input_sha1": "returns the fifth element of plain_request",
+  "systems_reference.readers.chat_request": "keyword arguments of the chat-prompt request (the same arguments as read_rerun sends)",
+  "systems_reference.readers.live_client": "builds the SDK client only with live=True (the runs used the runners' own clients)",
+  "systems_reference.readers._input_text": "reads the reader input of a shipped input row",
+  "systems_reference.readers.main": "command line that prints (or with --live sends) one request",
+  "systems_reference.adapters.hipporag2.HippoRAG": "placeholder, set by install_import_shims (the harness imported hipporag at module level)",
+  "systems_reference.adapters.hipporag2.BaseConfig": "placeholder, set by install_import_shims",
+  "systems_reference.audit.store_audit.NoStoreFiles": "stands for the hasher of native store files; the exports are plain JSON",
+  "systems_reference.audit.store_audit.EXPORT_FOLDER": "folders of the store exports",
+  "systems_reference.audit.store_audit.load_export": "replaces the four native store readers; rebuilds their items and layers from the exports and the corpus",
+  "systems_reference.audit.steps.FIRST_RUN_MAIN_VARIANT": "main reading of the six systems the rerun left unchanged (the merge of the audit table)",
+  "systems_reference.audit.steps.VARIANT_FILE": "file names of the readings",
+  "systems_reference.audit.steps.sources": "run and reading of every system in the audit table (the merge of the audit table)",
+  "systems_reference.audit.steps._jl": "reads a JSON-lines file",
+  "systems_reference.audit.steps.input_text": "reads the reader input of a shipped input row",
+  "systems_reference.audit.steps.find_inputs": "locates the shipped reader-input file of a system line",
+  "systems_reference.audit.steps.resolver": "resolves package-relative paths (optionally in further roots of a package assembled in parts)",
+  "systems_reference.audit.steps.shipped_join_inputs": "converts shipped rows and inputs into the three row shapes that join_rows reads",
+  "systems_reference.audit.steps.audit_reading": "loads the shipped files and runs run_pipeline and three_step (replaces the runner's loader and layout)",
+  "systems_reference.audit.steps.per_system_rows": "table rows for printing",
+  "systems_reference.audit.__main__._expected": "reads the expected per-answer steps",
+  "systems_reference.audit.__main__.main": "command line",
+  "systems_reference.stats.NT7": "the seven systems with an uncut reading (as in the scorer)",
+  "systems_reference.stats.FIXED": "the seven systems of the rerun (from config.MAIN_READING)",
+  "systems_reference.stats.REFS": "row files of the references",
+  "systems_reference.stats.correct_map": "the correctness rule of the scorers applied to a shipped row file",
+  "systems_reference.stats.comparisons": "the comparisons of the system table, with the bootstrap keys of the scorers (where a scorer's key named the as-configured reading by an internal tag, the interval is drawn at the seed of that key, from SCORER_SEEDS)",
+  "systems_reference.stats.SCORER_SEEDS": "seed_of() of the four bootstrap keys of the scorers that named the as-configured reading by an internal tag (integers only), keyed by the package's key",
+  "systems_reference.stats._by_history": "the per-history pairs of a paired comparison, as paired builds them for its interval",
+  "systems_reference.stats._f": "number format",
+  "systems_reference.stats.main": "command line",
+  "systems_reference.config.*": "run table transcribed in English; compared field by field with the run table that ran (not a parity unit)",
+  "systems_reference.verify.*": "new zero-cost checks of the shipped data"
+ },
+ "not_shipped": [
+  {
+   "origins": "H1-H5, W1, C1",
+   "what": "module-level key loading, local repository paths and sys.path edits",
+   "why": "key loading and local paths"
+  },
+  {
+   "origins": "H1-H5",
+   "what": "main(): argument parsing, sampling, row writing, judge calls",
+   "why": "orchestration; the reader request, the MEMORIES join, the session sort and the HippoRAG 2 index / retrieve calls ship as fragments (readers, adapters.hipporag2)"
+  },
+  {
+   "origins": "H3",
+   "what": "UsageMeter, METER",
+   "why": "usage counting only (patched the SDK create methods to count tokens)"
+  },
+  {
+   "origins": "H4",
+   "what": "Counter, instrument",
+   "why": "usage counting only (pass-through wrappers of the OpenIE and embedding calls)"
+  },
+  {
+   "origins": "H4",
+   "what": "module level: import anthropic, the judge import, the import of the harness constants",
+   "why": "not used by the shims; the reader constants are in common"
+  },
+  {
+   "origins": "H1-H3",
+   "what": "the classes of systems that no printed result uses",
+   "why": "out of scope"
+  },
+  {
+   "origins": "W1",
+   "what": "everything except patch_no_kuzu_install and _content_text",
+   "why": "SDK observers, sidecar records, cost gates and process registration of the runner"
+  },
+  {
+   "origins": "C1",
+   "what": "everything except the run table and its environment variables",
+   "why": "scheduling, cost gates and process control"
+  },
+  {
+   "origins": "U1, U2",
+   "what": "the module code that applied the substitutions in process",
+   "why": "the substitution literals are read by the equivalence check; the results ship as methods"
+  },
+  {
+   "origins": "F0-F9",
+   "what": "functions(), ctx_unit(), copy_store(), embed_guard(), retry_capture(), RerankMemo and the runner",
+   "why": "rerun runner (store copies, logging, accounting); the fixes ship as methods"
+  },
+  {
+   "origins": "F10",
+   "what": "run_variant() and main()",
+   "why": "the merge of the audit table is re-expressed in audit.steps.sources"
+  },
+  {
+   "origins": "A1",
+   "what": "everything except the matcher, the question spec and the arrival check",
+   "why": "failure analysis of an earlier volume"
+  },
+  {
+   "origins": "A2",
+   "what": "read_mem0, read_graphiti, read_hipporag, read_letta, kuzu_dump",
+   "why": "native store readers; replaced by load_export over the exports these readers wrote"
+  },
+  {
+   "origins": "A2",
+   "what": "the open / network guards, Hasher, cross checks, report renderers, selftest",
+   "why": "process guards and reporting"
+  },
+  {
+   "origins": "A3",
+   "what": "PIN, the layout checks, Lay, load_v30c, cmd_v30c, cmd_orig, sensitivity, display_cut_split, renderers",
+   "why": "runner, layout and reporting; audit.steps.audit_reading loads the shipped files"
+  },
+  {
+   "origins": "S1, S2",
+   "what": "loaders, hypothesis checks, log recounts, renderers",
+   "why": "replaced by stats.correct_map and stats.comparisons over the shipped rows"
+  }
+ ],
+ "descriptive_constants": [
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "VIEW_DESC",
+   "origin": "A2:VIEW_DESC",
+   "note": "descriptive text rewritten in English; not compared"
+  },
+  {
+   "package": "systems_reference.audit.store_audit",
+   "name": "RULES",
+   "origin": "A2:RULES",
+   "note": "descriptive text rewritten in English; not compared"
+  },
+  {
+   "package": "systems_reference.audit.steps",
+   "name": "THREE_STEP_RULE",
+   "origin": "A3:THREE_STEP_RULE",
+   "note": "descriptive text rewritten in English; not compared"
+  }
+ ]
+}

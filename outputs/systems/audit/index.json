@@ -1,0 +1,303 @@
+{
+ "what": "expected result of the store audit of the thirteen systems at 104K, one line per wrong answer: the step at which a required value or its year was first lost (main reading and as-configured reading)",
+ "fields": {
+  "system": "system key",
+  "run": "first_run or rerun: the row file the audit read",
+  "reading": "as_configured or uncut",
+  "rows_file": "the row file whose wrong answers are audited",
+  "question_id": "release question id",
+  "question_type": "question type",
+  "audit_category": "category of the audit (definitions below)",
+  "step": "first step at which the answer lost a required value or its year (definitions below)"
+ },
+ "audit_categories": {
+  "lost_at_writing": "a required value is not in the reader input, and at least one missing value is not in the store either",
+  "lost_at_retrieval": "a required value is not in the reader input, and every missing value is in the store",
+  "value_not_in_reader_input_store_unreadable": "a required value is not in the reader input, and the store cannot be read (writing and retrieval cannot be told apart)",
+  "year_did_not_arrive": "every required value is in the reader input, but at least one has no year nearby",
+  "lost_at_reading": "every required value and its year are in the reader input, and the answer is still wrong",
+  "not_decidable_no_reader_input": "no reader input was recorded"
+ },
+ "steps": {
+  "writing": "readable store: a required value is missing from the store, or no store item mentioning it holds its correct year",
+  "retrieval": "readable store: values and years are in the store, but the reader input lacks a value or a year",
+  "reading": "values and years are in the reader input (for an unreadable store: audit category lost_at_reading)",
+  "not_separable": "unreadable store and the value or year did not reach the reader input"
+ },
+ "which_rows": {
+  "main": "the seven systems with a fixed adapter from the rerun, the other six from the first run, each in its main reading (uncut for HippoRAG 2, A-MEM, BM25, lgstore, txtai, MemoryBank-style and ConvMemory v3; as configured otherwise)",
+  "as_configured": "every system as configured; the seven systems with a fixed adapter from the rerun"
+ },
+ "files": [
+  {
+   "path": "outputs/systems/audit/steps_main.jsonl",
+   "sha256": "c3eec08cb6973e59870b851569318612fe0ac140bc58f1e7a0b7ccd68c7722d5",
+   "bytes": 356955,
+   "records": 1362
+  },
+  {
+   "path": "outputs/systems/audit/steps_as_configured.jsonl",
+   "sha256": "cc99136b21a55691eb2c141bbc8b0c5f94fcd2d5f092cf2427bd2fe659429e2f",
+   "bytes": 380340,
+   "records": 1402
+  }
+ ],
+ "totals": {
+  "main": {
+   "systems": {
+    "mem0": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/mem0_as_configured.jsonl",
+     "n_wrong": 115,
+     "writing": 113,
+     "retrieval": 2,
+     "not_separable": 0
+    },
+    "graphiti_kuzu": {
+     "run": "first_run",
+     "reading": 3,
+     "rows_file": "outputs/systems/first_run/graphiti_kuzu_as_configured.jsonl",
+     "n_wrong": 106,
+     "writing": 82,
+     "retrieval": 21,
+     "not_separable": 0
+    },
+    "engram_bt": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/engram_bt_as_configured.jsonl",
+     "n_wrong": 113,
+     "writing": 0,
+     "retrieval": 0,
+     "not_separable": 113
+    },
+    "hipporag2": {
+     "run": "first_run",
+     "reading": 1,
+     "rows_file": "outputs/systems/first_run/hipporag2_uncut.jsonl",
+     "n_wrong": 106,
+     "writing": 0,
+     "retrieval": 105,
+     "not_separable": 0
+    },
+    "amem": {
+     "run": "first_run",
+     "reading": 1,
+     "rows_file": "outputs/systems/first_run/amem_uncut.jsonl",
+     "n_wrong": 112,
+     "writing": 0,
+     "retrieval": 111,
+     "not_separable": 0
+    },
+    "atma_style": {
+     "run": "rerun",
+     "reading": 35,
+     "rows_file": "outputs/systems/rerun/atma_style_as_configured.jsonl",
+     "n_wrong": 88,
+     "writing": 0,
+     "retrieval": 0,
+     "not_separable": 53
+    },
+    "timeline": {
+     "run": "first_run",
+     "reading": 64,
+     "rows_file": "outputs/systems/first_run/timeline_as_configured.jsonl",
+     "n_wrong": 73,
+     "writing": 9,
+     "retrieval": 0,
+     "not_separable": 0
+    },
+    "letta_fs": {
+     "run": "rerun",
+     "reading": 28,
+     "rows_file": "outputs/systems/rerun/letta_fs_as_configured.jsonl",
+     "n_wrong": 83,
+     "writing": 0,
+     "retrieval": 55,
+     "not_separable": 0
+    },
+    "bm25": {
+     "run": "rerun",
+     "reading": 2,
+     "rows_file": "outputs/systems/rerun/bm25_uncut.jsonl",
+     "n_wrong": 115,
+     "writing": 0,
+     "retrieval": 113,
+     "not_separable": 0
+    },
+    "lgstore": {
+     "run": "first_run",
+     "reading": 1,
+     "rows_file": "outputs/systems/first_run/lgstore_uncut.jsonl",
+     "n_wrong": 111,
+     "writing": 0,
+     "retrieval": 110,
+     "not_separable": 0
+    },
+    "txtai": {
+     "run": "first_run",
+     "reading": 2,
+     "rows_file": "outputs/systems/first_run/txtai_uncut.jsonl",
+     "n_wrong": 113,
+     "writing": 0,
+     "retrieval": 111,
+     "not_separable": 0
+    },
+    "memorybank_style": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/memorybank_style_uncut.jsonl",
+     "n_wrong": 114,
+     "writing": 0,
+     "retrieval": 114,
+     "not_separable": 0
+    },
+    "convmemory_v3": {
+     "run": "rerun",
+     "reading": 1,
+     "rows_file": "outputs/systems/rerun/convmemory_v3_uncut.jsonl",
+     "n_wrong": 113,
+     "writing": 0,
+     "retrieval": 112,
+     "not_separable": 0
+    }
+   },
+   "total": {
+    "n_wrong": 1362,
+    "writing": 204,
+    "retrieval": 854,
+    "reading": 138,
+    "not_separable": 166
+   }
+  },
+  "as_configured": {
+   "systems": {
+    "mem0": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/mem0_as_configured.jsonl",
+     "n_wrong": 115,
+     "writing": 113,
+     "retrieval": 2,
+     "not_separable": 0
+    },
+    "graphiti_kuzu": {
+     "run": "first_run",
+     "reading": 3,
+     "rows_file": "outputs/systems/first_run/graphiti_kuzu_as_configured.jsonl",
+     "n_wrong": 106,
+     "writing": 82,
+     "retrieval": 21,
+     "not_separable": 0
+    },
+    "engram_bt": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/engram_bt_as_configured.jsonl",
+     "n_wrong": 113,
+     "writing": 0,
+     "retrieval": 0,
+     "not_separable": 113
+    },
+    "hipporag2": {
+     "run": "first_run",
+     "reading": 0,
+     "rows_file": "outputs/systems/first_run/hipporag2_as_configured.jsonl",
+     "n_wrong": 116,
+     "writing": 0,
+     "retrieval": 116,
+     "not_separable": 0
+    },
+    "amem": {
+     "run": "first_run",
+     "reading": 0,
+     "rows_file": "outputs/systems/first_run/amem_as_configured.jsonl",
+     "n_wrong": 117,
+     "writing": 0,
+     "retrieval": 117,
+     "not_separable": 0
+    },
+    "atma_style": {
+     "run": "rerun",
+     "reading": 35,
+     "rows_file": "outputs/systems/rerun/atma_style_as_configured.jsonl",
+     "n_wrong": 88,
+     "writing": 0,
+     "retrieval": 0,
+     "not_separable": 53
+    },
+    "timeline": {
+     "run": "first_run",
+     "reading": 64,
+     "rows_file": "outputs/systems/first_run/timeline_as_configured.jsonl",
+     "n_wrong": 73,
+     "writing": 9,
+     "retrieval": 0,
+     "not_separable": 0
+    },
+    "letta_fs": {
+     "run": "rerun",
+     "reading": 28,
+     "rows_file": "outputs/systems/rerun/letta_fs_as_configured.jsonl",
+     "n_wrong": 83,
+     "writing": 0,
+     "retrieval": 55,
+     "not_separable": 0
+    },
+    "bm25": {
+     "run": "rerun",
+     "reading": 1,
+     "rows_file": "outputs/systems/rerun/bm25_as_configured.jsonl",
+     "n_wrong": 117,
+     "writing": 0,
+     "retrieval": 116,
+     "not_separable": 0
+    },
+    "lgstore": {
+     "run": "first_run",
+     "reading": 0,
+     "rows_file": "outputs/systems/first_run/lgstore_as_configured.jsonl",
+     "n_wrong": 117,
+     "writing": 0,
+     "retrieval": 117,
+     "not_separable": 0
+    },
+    "txtai": {
+     "run": "first_run",
+     "reading": 0,
+     "rows_file": "outputs/systems/first_run/txtai_as_configured.jsonl",
+     "n_wrong": 120,
+     "writing": 0,
+     "retrieval": 120,
+     "not_separable": 0
+    },
+    "memorybank_style": {
+     "run": "rerun",
+     "reading": 0,
+     "rows_file": "outputs/systems/rerun/memorybank_style_as_configured.jsonl",
+     "n_wrong": 119,
+     "writing": 0,
+     "retrieval": 119,
+     "not_separable": 0
+    },
+    "convmemory_v3": {
+     "run": "rerun",
+     "reading": 1,
+     "rows_file": "outputs/systems/rerun/convmemory_v3_as_configured.jsonl",
+     "n_wrong": 118,
+     "writing": 0,
+     "retrieval": 117,
+     "not_separable": 0
+    }
+   },
+   "total": {
+    "n_wrong": 1402,
+    "writing": 204,
+    "retrieval": 900,
+    "reading": 132,
+    "not_separable": 166
+   }
+  }
+ }
+}

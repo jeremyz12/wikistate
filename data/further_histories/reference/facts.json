@@ -1,0 +1,211 @@
+{
+ "what": "facts on the 84 further 104K histories of this folder (counts recomputed from the files by the functions behind the datasheet's figures for the volumes)",
+ "histories": 84,
+ "parts": {
+  "1": {
+   "histories": 28,
+   "questions": 112,
+   "uids": [
+    "wikiP108007",
+    "wikiP108008",
+    "wikiP108009",
+    "wikiP108010",
+    "wikiP108017",
+    "wikiP108021",
+    "wikiP108024",
+    "wikiP108034",
+    "wikiP108035",
+    "wikiP108039",
+    "wikiP108042",
+    "wikiP108045",
+    "wikiP39000",
+    "wikiP39009",
+    "wikiP39017",
+    "wikiP39023",
+    "wikiP39024",
+    "wikiP39037",
+    "wikiP39041",
+    "wikiP54010",
+    "wikiP54011",
+    "wikiP54017",
+    "wikiP54020",
+    "wikiP54034",
+    "wikiP54037",
+    "wikiP551003",
+    "wikiP551004",
+    "wikiP551005"
+   ]
+  },
+  "2": {
+   "histories": 28,
+   "questions": 112,
+   "uids": [
+    "wikiP108002",
+    "wikiP108013",
+    "wikiP108015",
+    "wikiP108022",
+    "wikiP108027",
+    "wikiP108029",
+    "wikiP108033",
+    "wikiP108036",
+    "wikiP108040",
+    "wikiP108041",
+    "wikiP108048",
+    "wikiP108049",
+    "wikiP39015",
+    "wikiP39018",
+    "wikiP39036",
+    "wikiP39038",
+    "wikiP39039",
+    "wikiP39040",
+    "wikiP54015",
+    "wikiP54016",
+    "wikiP54021",
+    "wikiP54028",
+    "wikiP54029",
+    "wikiP54031",
+    "wikiP54032",
+    "wikiP551000",
+    "wikiP551001",
+    "wikiP551007"
+   ]
+  },
+  "3": {
+   "histories": 28,
+   "questions": 112,
+   "uids": [
+    "wikiP108000",
+    "wikiP108003",
+    "wikiP108005",
+    "wikiP108011",
+    "wikiP108014",
+    "wikiP108019",
+    "wikiP108023",
+    "wikiP108025",
+    "wikiP108028",
+    "wikiP108032",
+    "wikiP108043",
+    "wikiP108047",
+    "wikiP39006",
+    "wikiP39008",
+    "wikiP39011",
+    "wikiP39021",
+    "wikiP39025",
+    "wikiP39032",
+    "wikiP54001",
+    "wikiP54003",
+    "wikiP54005",
+    "wikiP54018",
+    "wikiP54025",
+    "wikiP54036",
+    "wikiP551002",
+    "wikiP551008",
+    "wikiP551009",
+    "wikiP551010"
+   ]
+  }
+ },
+ "states": 311,
+ "states_per_chain": {
+  "median": 3.0,
+  "min": 3,
+  "max": 8
+ },
+ "chains_by_number_of_states": {
+  "3": 51,
+  "4": 22,
+  "5": 3,
+  "6": 3,
+  "7": 3,
+  "8": 2
+ },
+ "questions": 336,
+ "questions_by_type": {
+  "change_count": 84,
+  "count_before": 84,
+  "longest_tenure": 84,
+  "first_vs_last": 84
+ },
+ "chains_by_attribute": {
+  "employer": 36,
+  "position": 19,
+  "team": 19,
+  "residence": 10
+ },
+ "sessions": 28778,
+ "sessions_per_history": {
+  "median": 343.0,
+  "min": 337,
+  "max": 348,
+  "n": 84
+ },
+ "announcing_sessions": 311,
+ "turns": 143890,
+ "tokens_o200k_base_per_history": {
+  "median": 85545.5,
+  "min": 84730,
+  "max": 86317,
+  "n": 84
+ },
+ "tokens_o200k_base_total": 7188203,
+ "rendered_characters_per_history": {
+  "median": 444983.0,
+  "min": 443543,
+  "max": 446735,
+  "n": 84
+ },
+ "years_between_first_and_last_state": {
+  "median": 9.92,
+  "min": 2.2,
+  "max": 71.4
+ },
+ "second_cleaning_step": {
+  "histories_edited": [
+   "wikiP108011",
+   "wikiP108013",
+   "wikiP108014",
+   "wikiP108017",
+   "wikiP108024",
+   "wikiP108027",
+   "wikiP108032",
+   "wikiP108033",
+   "wikiP108035",
+   "wikiP108036",
+   "wikiP108039",
+   "wikiP108040",
+   "wikiP108043",
+   "wikiP108047",
+   "wikiP108048",
+   "wikiP551004",
+   "wikiP551009"
+  ],
+  "filler_sessions_edited": 20,
+  "sentences_removed_or_rewritten": 31,
+  "by_speaker": {
+   "user": 18,
+   "assistant": 13
+  },
+  "by_attribute": {
+   "employer": 28,
+   "residence": 3
+  },
+  "characters_removed": 2799,
+  "turns_unchanged": 143859
+ },
+ "chains_that_are_characters_of_a_novel": [
+  "wikiP551004",
+  "wikiP551005"
+ ],
+ "keyword_scan_first_person_filler_user_turns": {
+  "health": {
+   "filler_user_turns": 983,
+   "entries": 84,
+   "entries_total": 84
+  },
+  "religion": {
+   "filler_user_turns": 331,
+   "entries": 82,
+   "entries_total": 84
+  }
+ }
+}

@@ -1,0 +1,8 @@
+# QVF reference design (qvf_reference/). Tested versions in brackets; Python 3.10 or later.
+#   python -m qvf_reference verify / ledger / read (stub)   standard library only
+#   python -m qvf_reference run (stub)                      pydantic
+#   python -m qvf_reference run / read --live               pydantic + anthropic (paid calls; key in ANTHROPIC_API_KEY)
+#   tests/test_qvf_reference_*.py                pytest (+ pydantic for the tests of the model steps)
+pydantic>=2        # [2.13.4]
+anthropic>=0.121   # [0.121.0]  only with --live
+pytest             # [9.0.2]    only for the tests

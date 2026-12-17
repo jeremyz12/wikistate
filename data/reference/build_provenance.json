@@ -1,0 +1,457 @@
+{
+ "note": "top-level build metadata of each v3.0c volume and its question set; per-entry and per-session provenance (anchor / hard-negative positions) is not shipped. Internal work-package labels were removed from script names, paths and seed strings in this file, so a seed string shown here is the original seed without its label prefix; the construction scripts are not shipped.",
+ "volumes": {
+  "14K": {
+   "corpus": {
+    "version": "v3.0c",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "builder": "scripts/build_v30c.py",
+    "builder_sha256": "208002111f35f9253bf78553f3082eb62567288f2094eba312e35d2e39c8fb12",
+    "seed": "v30c-20260924",
+    "rules": "scripts/rules_v30c.py",
+    "rules_sha256": "fa48b25b08455cb37532482aa4593868b8da5730e0d49260c4140e157828bc74",
+    "imports": {
+     "scripts/build_v30b.py": "418945698e56d3daedef9809dd655abd31056c754746ceea3c8b4b64e95ba68f",
+     "scripts/build_v30.py": "324b30872760dd7156664440a4233b572d8cae49836aae367a9cded0f8919d47",
+     "scripts/build_v27.py": "f67089b6df7279a52cf47c1610ce540cfeee29cbe7dda71cd00fea8e7ad5601d",
+     "scripts/check_v30.py": "4212a5fd7923b3b1fb700fe1f67db100dd6f62aa989cd9fb16da7322050a4004",
+     "scripts/build_corpus_v23.py": "0b5424485f2fac4d97caad62dbfe4298044a3dea07d535d91713caf83d765397"
+    },
+    "base": "data/wikistate_full_ALL_v30b.json",
+    "base_sha256": "f03a7952a89e1705468ca79a672b5b6557e167d68c0230e89071280d68999599",
+    "base_meta_sha256": "60ed9bd177db19176d9dc49c74803293d343c582be7fae24bc6f5ae0ffb347b9",
+    "source": "data/wikistate_full_ALL_v26.json",
+    "source_sha256": "394ac41f83652192d1534ae870eacdd7426aa922a3123be64cf45552b420b8e1",
+    "questions_unchanged": "data/wsc_s5_v30b.jsonl",
+    "questions_sha256": "4745f5e37a29d6af534fe83485738c60c8a16a137dfe54eb1ec7d7303dea5c23",
+    "stale_source": "data/external/stale/T1_T2_400_FULL.json",
+    "stale_source_sha256": "5f3ec375179e20e2e94469e018189188f34e2e7e5f21cbecbd99fcfa648c1876",
+    "stale_pool": {
+     "raw_sessions": 20000,
+     "unique_after_norm": 12992,
+     "excluded_real_name": 5,
+     "undecodable_or_empty": 0,
+     "usable": 12987
+    },
+    "output": "data/wikistate_full_ALL_v30c.json",
+    "output_sha256": "2bddc087ae381a0ce4490355c82186e207747e6595c162d10fca195d521ad150",
+    "design": "results/work/v30c_design.md",
+    "prereg": "results/work/v30c_build_prereg.md",
+    "edits_log": "results/work/edits_v30c_v26.jsonl",
+    "anchor_line_edits": "results/v30b_work/anchor_line_edits_v26.jsonl (unchanged from v3.0b)",
+    "stats": {
+     "planned_rehosts": 4,
+     "drop_reason_strong_topic": 8,
+     "filler_sessions_dropped": 17,
+     "topup_sessions": 23,
+     "drop_reason_weak_topic_with_hit": 4,
+     "decoys_rehosted": 10,
+     "cut_sessions_filler": 8,
+     "cut_rule_J06": 1,
+     "cut_sentences": 11,
+     "cut_rule_A02": 3,
+     "cut_rule_A07": 2,
+     "cut_sessions_host": 3,
+     "cut_rule_J05": 1,
+     "drop_reason_C_hit": 8,
+     "cut_rule_J09": 1,
+     "anchor_sessions_rehosted": 4,
+     "cut_rule_J10": 1,
+     "cut_rule_J19": 2,
+     "drop_reason_V_in_2plus_turns": 3,
+     "drop_reason_turn_emptied": 1,
+     "drop_reason_cut_would_leave_fragment": 1,
+     "drop_reason_decoy_line_would_open_turn": 1,
+     "cut_rule_R01": 2,
+     "rendered_change_vs_source_pct_x100": 73,
+     "rendered_change_vs_v30b_pct_x100": 6
+    },
+    "rendered_chars_source_total": 7517061,
+    "rendered_chars_v30b_total": 7567235,
+    "rendered_chars_new_total": 7572033
+   },
+   "questions": {
+    "version": "v3.0b",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "generator": "scripts/gen_questions_v30b.py",
+    "generator_sha256": "2d3cdd49caf54d4288842f28dfe6daac42315f753769b1f49d27ae6b66399a54",
+    "imports": {
+     "scripts/gen_questions_v30.py": "e3c8821dbe123e4d87f68621b6ceeae5d0d5e75477b71af543b09388f899e33d",
+     "scripts/gen_wsc_v2.py": "b39961f8838b511ce83720a9f8bb5f7026af97dc6f7ea6da97a8e90947736fb8"
+    },
+    "seed": "v30-20260923",
+    "rules": {
+     "p_boundary": 0.3,
+     "p_inside": 0.45,
+     "p_tail": 0.25,
+     "boundary_days": 30,
+     "tail_max_days": 720,
+     "fl_offset_days": [
+      30,
+      720
+     ],
+     "max_tries": 200,
+     "a7_days": 180,
+     "lt_reject_a7_invariant": true,
+     "cb_reject_a7_invariant_only_if_lt_fell_back": true
+    },
+    "corpus": "data/wikistate_full_ALL_v30b.json",
+    "corpus_sha256": "f03a7952a89e1705468ca79a672b5b6557e167d68c0230e89071280d68999599",
+    "questions_sha256": "4745f5e37a29d6af534fe83485738c60c8a16a137dfe54eb1ec7d7303dea5c23",
+    "summary": {
+     "n_questions": 576,
+     "by_qtype": {
+      "change_count": 144,
+      "count_before": 144,
+      "longest_tenure": 144,
+      "first_vs_last": 144
+     },
+     "skipped": [],
+     "cc_cb_lt": 432,
+     "inside_chain_share": 0.7593,
+     "boundary_le30_share": 0.3495,
+     "mode_counts": {
+      "inside": 209,
+      "boundary": 138,
+      "tail": 85
+     },
+     "change_count_gold_hist": {
+      "0": 40,
+      "1": 45,
+      "2": 39,
+      "3": 12,
+      "4": 2,
+      "5": 4,
+      "6": 1,
+      "7": 1
+     },
+     "change_count_mode_share": 0.3125,
+     "count_before_gold_hist": {
+      "1": 52,
+      "2": 51,
+      "3": 25,
+      "4": 8,
+      "5": 4,
+      "6": 3,
+      "8": 1
+     },
+     "count_before_mode_share": 0.3611,
+     "count_gold_equals_full_chain_share": 0.2326,
+     "longest_tenure_gold_position": {
+      "first": 126,
+      "middle": 13,
+      "last_seen": 5
+     },
+     "fl_offset_days_min_max": [
+      31,
+      718
+     ],
+     "lt_a7_fallback": 66,
+     "change_count_needs_ref_A7": 103,
+     "count_before_needs_ref_A7": 118,
+     "longest_tenure_needs_ref_A7": 78,
+     "needs_ref_A7_share_of_all": 0.5191
+    }
+   }
+  },
+  "42K": {
+   "corpus": {
+    "version": "v3.0c",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "builder": "scripts/build_v30c.py",
+    "builder_sha256": "208002111f35f9253bf78553f3082eb62567288f2094eba312e35d2e39c8fb12",
+    "seed": "v30c-20260924",
+    "rules": "scripts/rules_v30c.py",
+    "rules_sha256": "fa48b25b08455cb37532482aa4593868b8da5730e0d49260c4140e157828bc74",
+    "imports": {
+     "scripts/build_v30b.py": "418945698e56d3daedef9809dd655abd31056c754746ceea3c8b4b64e95ba68f",
+     "scripts/build_v30.py": "324b30872760dd7156664440a4233b572d8cae49836aae367a9cded0f8919d47",
+     "scripts/build_v27.py": "f67089b6df7279a52cf47c1610ce540cfeee29cbe7dda71cd00fea8e7ad5601d",
+     "scripts/check_v30.py": "4212a5fd7923b3b1fb700fe1f67db100dd6f62aa989cd9fb16da7322050a4004",
+     "scripts/build_corpus_v23.py": "0b5424485f2fac4d97caad62dbfe4298044a3dea07d535d91713caf83d765397"
+    },
+    "base": "data/wikistate_long_L1_v30b.json",
+    "base_sha256": "80abc7f36c538d4ae669f56b7f2dfbaf51aeb3e2a87d58b2575c8c9efbbe039a",
+    "base_meta_sha256": "d1a28bbcac975fd19c6eeca0a42e9f721b6ab822d0ced17df6f3cf4ff1fc0ff6",
+    "source": "data/wikistate_long_L1_v2.json",
+    "source_sha256": "e95b02db0f79450074077e2c1dfcffc4786a74178fbe52f821d2372856ff8245",
+    "questions_unchanged": "data/wsc_long_L1_q_v30b.jsonl",
+    "questions_sha256": "b32e717e58b2cfbb1f16232ef7d8156b556c42a8c68e90b59c356be7047000fd",
+    "stale_source": "data/external/stale/T1_T2_400_FULL.json",
+    "stale_source_sha256": "5f3ec375179e20e2e94469e018189188f34e2e7e5f21cbecbd99fcfa648c1876",
+    "stale_pool": {
+     "raw_sessions": 20000,
+     "unique_after_norm": 12992,
+     "excluded_real_name": 5,
+     "undecodable_or_empty": 0,
+     "usable": 12987
+    },
+    "output": "data/wikistate_long_L1_v30c.json",
+    "output_sha256": "968afb6bd46ac5b6f35b33103a5d54ddd8f795bbbc674ea6279643f1641530f9",
+    "design": "results/work/v30c_design.md",
+    "prereg": "results/work/v30c_build_prereg.md",
+    "edits_log": "results/work/edits_v30c_L1.jsonl",
+    "anchor_line_edits": "results/v30b_work/anchor_line_edits_L1.jsonl (unchanged from v3.0b)",
+    "stats": {
+     "topup_sessions": 18,
+     "cut_sessions_filler": 6,
+     "cut_rule_J10": 1,
+     "cut_sentences": 6,
+     "drop_reason_C_hit": 11,
+     "filler_sessions_dropped": 17,
+     "drop_reason_weak_topic_with_hit": 3,
+     "decoys_rehosted": 3,
+     "cut_rule_J07": 1,
+     "cut_rule_J05": 1,
+     "drop_reason_turn_emptied": 2,
+     "cut_rule_J19": 2,
+     "drop_reason_strong_topic": 5,
+     "drop_reason_V_in_2plus_turns": 1,
+     "cut_rule_J09": 1,
+     "rendered_change_vs_source_pct_x100": -82,
+     "rendered_change_vs_v30b_pct_x100": 3
+    },
+    "rendered_chars_source_total": 4884645,
+    "rendered_chars_v30b_total": 4843251,
+    "rendered_chars_new_total": 4844568
+   },
+   "questions": {
+    "version": "v3.0b",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "generator": "scripts/gen_questions_v30b.py",
+    "generator_sha256": "2d3cdd49caf54d4288842f28dfe6daac42315f753769b1f49d27ae6b66399a54",
+    "imports": {
+     "scripts/gen_questions_v30.py": "e3c8821dbe123e4d87f68621b6ceeae5d0d5e75477b71af543b09388f899e33d",
+     "scripts/gen_wsc_v2.py": "b39961f8838b511ce83720a9f8bb5f7026af97dc6f7ea6da97a8e90947736fb8"
+    },
+    "seed": "v30-20260923",
+    "rules": {
+     "p_boundary": 0.3,
+     "p_inside": 0.45,
+     "p_tail": 0.25,
+     "boundary_days": 30,
+     "tail_max_days": 720,
+     "fl_offset_days": [
+      30,
+      720
+     ],
+     "max_tries": 200,
+     "a7_days": 180,
+     "lt_reject_a7_invariant": true,
+     "cb_reject_a7_invariant_only_if_lt_fell_back": true
+    },
+    "corpus": "data/wikistate_long_L1_v30b.json",
+    "corpus_sha256": "80abc7f36c538d4ae669f56b7f2dfbaf51aeb3e2a87d58b2575c8c9efbbe039a",
+    "questions_sha256": "b32e717e58b2cfbb1f16232ef7d8156b556c42a8c68e90b59c356be7047000fd",
+    "summary": {
+     "n_questions": 120,
+     "by_qtype": {
+      "change_count": 30,
+      "count_before": 30,
+      "longest_tenure": 30,
+      "first_vs_last": 30
+     },
+     "skipped": [],
+     "cc_cb_lt": 90,
+     "inside_chain_share": 0.7667,
+     "boundary_le30_share": 0.3889,
+     "mode_counts": {
+      "tail": 17,
+      "inside": 40,
+      "boundary": 33
+     },
+     "change_count_gold_hist": {
+      "0": 8,
+      "1": 11,
+      "2": 6,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "7": 1
+     },
+     "change_count_mode_share": 0.3667,
+     "count_before_gold_hist": {
+      "1": 9,
+      "2": 12,
+      "3": 6,
+      "5": 1,
+      "6": 1,
+      "8": 1
+     },
+     "count_before_mode_share": 0.4,
+     "count_gold_equals_full_chain_share": 0.2333,
+     "longest_tenure_gold_position": {
+      "first": 24,
+      "middle": 5,
+      "last_seen": 1
+     },
+     "fl_offset_days_min_max": [
+      65,
+      709
+     ],
+     "lt_a7_fallback": 12,
+     "change_count_needs_ref_A7": 21,
+     "count_before_needs_ref_A7": 25,
+     "longest_tenure_needs_ref_A7": 18,
+     "needs_ref_A7_share_of_all": 0.5333
+    }
+   }
+  },
+  "104K": {
+   "corpus": {
+    "version": "v3.0c",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "builder": "scripts/build_v30c.py",
+    "builder_sha256": "208002111f35f9253bf78553f3082eb62567288f2094eba312e35d2e39c8fb12",
+    "seed": "v30c-20260924",
+    "rules": "scripts/rules_v30c.py",
+    "rules_sha256": "fa48b25b08455cb37532482aa4593868b8da5730e0d49260c4140e157828bc74",
+    "imports": {
+     "scripts/build_v30b.py": "418945698e56d3daedef9809dd655abd31056c754746ceea3c8b4b64e95ba68f",
+     "scripts/build_v30.py": "324b30872760dd7156664440a4233b572d8cae49836aae367a9cded0f8919d47",
+     "scripts/build_v27.py": "f67089b6df7279a52cf47c1610ce540cfeee29cbe7dda71cd00fea8e7ad5601d",
+     "scripts/check_v30.py": "4212a5fd7923b3b1fb700fe1f67db100dd6f62aa989cd9fb16da7322050a4004",
+     "scripts/build_corpus_v23.py": "0b5424485f2fac4d97caad62dbfe4298044a3dea07d535d91713caf83d765397"
+    },
+    "base": "data/wikistate_long_L2_v30b.json",
+    "base_sha256": "29c1eed7d6a01c54878721cede4d6541bbdcbc3bdc9bd75444a98ac955092de6",
+    "base_meta_sha256": "34d3a04063478c47124e1dd97e9d199bcd4543c181db3dcbd025348ce9250521",
+    "source": "data/wikistate_long_L2_v2.json",
+    "source_sha256": "5b64b79ab40066d9f03b1e508d6d68adda765aff054765405850f7cdc768e399",
+    "questions_unchanged": "data/wsc_long_L2_q_v30b.jsonl",
+    "questions_sha256": "fadfcce1da79cb9d4814cb7b6ed8900212a4bf365623d433d99e57fdf500f4e6",
+    "stale_source": "data/external/stale/T1_T2_400_FULL.json",
+    "stale_source_sha256": "5f3ec375179e20e2e94469e018189188f34e2e7e5f21cbecbd99fcfa648c1876",
+    "stale_pool": {
+     "raw_sessions": 20000,
+     "unique_after_norm": 12992,
+     "excluded_real_name": 5,
+     "undecodable_or_empty": 0,
+     "usable": 12987
+    },
+    "output": "data/wikistate_long_L2_v30c.json",
+    "output_sha256": "d1cadc851b958ba464a607991e2b63633d28951431bf7c9ed23b2fc1c910f189",
+    "design": "results/work/v30c_design.md",
+    "prereg": "results/work/v30c_build_prereg.md",
+    "edits_log": "results/work/edits_v30c_L2.jsonl",
+    "anchor_line_edits": "results/v30b_work/anchor_line_edits_L2.jsonl (unchanged from v3.0b)",
+    "stats": {
+     "drop_reason_C_hit": 30,
+     "drop_reason_weak_topic_with_hit": 12,
+     "filler_sessions_dropped": 56,
+     "drop_reason_strong_topic": 16,
+     "cut_sessions_filler": 26,
+     "cut_rule_J05": 5,
+     "cut_rule_J14": 3,
+     "cut_sentences": 27,
+     "drop_reason_V_in_2plus_turns": 6,
+     "topup_sessions": 32,
+     "cut_rule_A02": 4,
+     "decoys_rehosted": 8,
+     "drop_reason_turn_emptied": 4,
+     "cut_rule_J10": 2,
+     "cut_rule_J06": 3,
+     "cut_rule_R01": 1,
+     "cut_rule_J07": 3,
+     "cut_rule_A03": 3,
+     "cut_rule_A07": 3,
+     "drop_reason_evicted_for_new_host": 3,
+     "cut_rule_J09": 3,
+     "cut_rule_T03": 1,
+     "rendered_change_vs_source_pct_x100": -89,
+     "rendered_change_vs_v30b_pct_x100": -28
+    },
+    "rendered_chars_source_total": 13398808,
+    "rendered_chars_v30b_total": 13316377,
+    "rendered_chars_new_total": 13279471
+   },
+   "questions": {
+    "version": "v3.0b",
+    "date": "2026-09-24",
+    "zero_api": true,
+    "generator": "scripts/gen_questions_v30b.py",
+    "generator_sha256": "2d3cdd49caf54d4288842f28dfe6daac42315f753769b1f49d27ae6b66399a54",
+    "imports": {
+     "scripts/gen_questions_v30.py": "e3c8821dbe123e4d87f68621b6ceeae5d0d5e75477b71af543b09388f899e33d",
+     "scripts/gen_wsc_v2.py": "b39961f8838b511ce83720a9f8bb5f7026af97dc6f7ea6da97a8e90947736fb8"
+    },
+    "seed": "v30-20260923",
+    "rules": {
+     "p_boundary": 0.3,
+     "p_inside": 0.45,
+     "p_tail": 0.25,
+     "boundary_days": 30,
+     "tail_max_days": 720,
+     "fl_offset_days": [
+      30,
+      720
+     ],
+     "max_tries": 200,
+     "a7_days": 180,
+     "lt_reject_a7_invariant": true,
+     "cb_reject_a7_invariant_only_if_lt_fell_back": true
+    },
+    "corpus": "data/wikistate_long_L2_v30b.json",
+    "corpus_sha256": "29c1eed7d6a01c54878721cede4d6541bbdcbc3bdc9bd75444a98ac955092de6",
+    "questions_sha256": "fadfcce1da79cb9d4814cb7b6ed8900212a4bf365623d433d99e57fdf500f4e6",
+    "summary": {
+     "n_questions": 120,
+     "by_qtype": {
+      "change_count": 30,
+      "count_before": 30,
+      "longest_tenure": 30,
+      "first_vs_last": 30
+     },
+     "skipped": [],
+     "cc_cb_lt": 90,
+     "inside_chain_share": 0.7667,
+     "boundary_le30_share": 0.3889,
+     "mode_counts": {
+      "inside": 40,
+      "boundary": 33,
+      "tail": 17
+     },
+     "change_count_gold_hist": {
+      "0": 8,
+      "1": 11,
+      "2": 6,
+      "3": 2,
+      "4": 1,
+      "5": 1,
+      "7": 1
+     },
+     "change_count_mode_share": 0.3667,
+     "count_before_gold_hist": {
+      "1": 9,
+      "2": 12,
+      "3": 6,
+      "5": 1,
+      "6": 1,
+      "8": 1
+     },
+     "count_before_mode_share": 0.4,
+     "count_gold_equals_full_chain_share": 0.2333,
+     "longest_tenure_gold_position": {
+      "first": 24,
+      "middle": 5,
+      "last_seen": 1
+     },
+     "fl_offset_days_min_max": [
+      65,
+      709
+     ],
+     "lt_a7_fallback": 12,
+     "change_count_needs_ref_A7": 21,
+     "count_before_needs_ref_A7": 25,
+     "longest_tenure_needs_ref_A7": 18,
+     "needs_ref_A7_share_of_all": 0.5333
+    }
+   }
+  }
+ }
+}

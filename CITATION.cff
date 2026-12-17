@@ -1,0 +1,50 @@
+# Citation metadata of the WikiState package (Citation File Format 1.2.0).
+cff-version: 1.2.0
+message: "If you use WikiState, please cite it as below."
+type: dataset
+title: "WikiState: User Histories from Dated Wikidata Statements for Testing Memory of What Used to Be True"
+version: "wikistate_v30c_r9"
+date-released: "2026-12-18"
+authors:
+  - given-names: "Zenglin"
+    family-names: "Zhong"
+  - given-names: "Minghao"
+    family-names: "Li"
+  - given-names: "Sijin"
+    family-names: "Wang"
+  - given-names: "Yu"
+    family-names: "Hao"
+  - given-names: "Xin"
+    family-names: "Cao"
+license:
+  - CC-BY-4.0
+  - MIT
+  - CC0-1.0
+  - Apache-2.0
+repository: "https://github.com/jeremyz12/wikistate"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25326887"
+    description: "archive of this release (Zenodo)"
+abstract: "A benchmark of whether memory systems recover the earlier states of a user (values later replaced) with their dates, in long first-person chat histories built from dated Wikidata statements."
+keywords:
+  - memory systems
+  - long-context evaluation
+  - temporal question answering
+  - Wikidata
+  - benchmark
+preferred-citation:
+  type: conference-paper
+  title: "WikiState: User Histories from Dated Wikidata Statements for Testing Memory of What Used to Be True"
+  authors:
+    - given-names: "Zenglin"
+      family-names: "Zhong"
+    - given-names: "Minghao"
+      family-names: "Li"
+    - given-names: "Sijin"
+      family-names: "Wang"
+    - given-names: "Yu"
+      family-names: "Hao"
+    - given-names: "Xin"
+      family-names: "Cao"
+  year: 2027

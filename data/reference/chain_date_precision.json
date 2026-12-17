@@ -1,0 +1,1109 @@
+{
+ "note": "chain states whose Wikidata start date had year or month precision only; v3.0 drew the day uniformly inside that interval (seeded by uid), so the day of these states is synthetic. All other chain dates are the Wikidata day (some YYYY-01-01 dates may be year precision stored as 1 January; not distinguishable).",
+ "n_entries": 87,
+ "n_states": 231,
+ "by_precision": {
+  "year": 197,
+  "month": 34
+ },
+ "entries": {
+  "wikiP108001": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108002": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108008": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108010": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108012": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108016": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108019": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108021": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108023": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108024": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108028": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108030": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108031": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108036": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108040": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108042": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108043": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108044": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 5,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 6,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108045": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108046": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP108047": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108048": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP108049": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39002": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39003": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39006": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39007": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39011": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 5,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 6,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39013": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39015": [
+   {
+    "chain_index": 5,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39017": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39020": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39023": [
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39024": [
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39026": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39030": [
+   {
+    "chain_index": 6,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39033": [
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 5,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39034": [
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39035": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39037": [
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39039": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP39043": [
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54000": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54001": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54002": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54003": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54004": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54005": [
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54006": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54007": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54008": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54010": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54011": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54012": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54013": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54014": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54015": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54016": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54017": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54018": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54019": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54020": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 5,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54021": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54023": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54026": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54027": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54028": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54029": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54030": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 4,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54031": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54032": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54033": [
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54034": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54035": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54036": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP54037": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551000": [
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "month"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "month"
+   }
+  ],
+  "wikiP551001": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551002": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551003": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551004": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551005": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551006": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551007": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551008": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551009": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 3,
+    "precision_in_wikidata": "year"
+   }
+  ],
+  "wikiP551010": [
+   {
+    "chain_index": 0,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 1,
+    "precision_in_wikidata": "year"
+   },
+   {
+    "chain_index": 2,
+    "precision_in_wikidata": "year"
+   }
+  ]
+ }
+}
